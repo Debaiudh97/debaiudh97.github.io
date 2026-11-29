@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, profileLinks } from '../data/site';
+import { cv } from '../data/cv';
+
+const contact = [site.affiliation, site.location].filter(Boolean).join(' · ');
+---
+
+<BaseLayout title="CV" description={`Curriculum vitae of ${site.name}.`}>
+  <header class="container page-head">
+    <p class="eyebrow">Curriculum vitae</p>
+    <h1 class="display-lg">{site.name}</h1>
+    <p class="lead">{[site.role, contact].filter(Boolean).join(' · ')}</p>
+    <div class="button-row">
+      {
+        cv.pdf && (
+          <a class="button button-primary" href={cv.pdf}>
+            Download PDF
+          </a>
+        )
+      }
+      <a class="button button-secondary" href="/research/#publications">Publications</a>
+    </div>
+    {
+      (profileLinks.length > 0 || site.email) && (
+        <p class="entry-links">
+          {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+          {profileLinks.map((link) => (
+            <a href={link.href}>{link.label}</a>
+          ))}
+        </p>
+      )
+    }
+  </header>
+
+  <div class="container">
+    {
+      cv.sections.map((section) => (
+        <section class="cv-section">
+          <h2 class="display-sm">{section.title}</h2>
+          <dl>
+            {section.items.map((item) => (
+              <div class="row">
+                <dt>{item.period}</dt>
+                <dd>
+                  <span class="what">{item.title}</span>
+                  {item.place && <span class="where">{item.place}</span>}
+                  {item.detail && <span class="detail">{item.detail}</span>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .button-row {
+    margin-top: var(--space-xl);
+  }
+
+  .entry-links {
+    margin-top: var(--space-lg);
+  }
+
+  .cv-section {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: var(--space-md) var(--space-xl);
+    padding-block: var(--space-xl);
+    border-top: 1px solid var(--hairline);
+  }
+
+  dl {
+    margin: 0;
+    max-width: 44rem;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: var(--space-md);
+    padding-block: 6px;
+  }
+
+  dt {
+    color: var(--muted);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.75;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  dd span {
+    display: block;
+  }
+
+  .what {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .detail {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  @media (max-width: 800px) {
+    .cv-section {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .row {
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding-block: var(--space-xs);
+    }
+  }
+</style>

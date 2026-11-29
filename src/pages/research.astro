@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PublicationList from '../components/PublicationList.astro';
+import { site, profileLinks } from '../data/site';
+import { publications, byYear } from '../lib/publications';
+
+const groups = byYear();
+const listings = profileLinks.filter((l) => ['arXiv', 'INSPIRE', 'Google Scholar'].includes(l.label));
+---
+
+<BaseLayout title="Research" description={`Research and publications of ${site.name}.`}>
+  <header class="container page-head">
+    <p class="eyebrow">Research</p>
+    <h1 class="display-lg">What I work on</h1>
+  </header>
+
+  <section class="container">
+    <div class="statement">
+      {site.research.map((paragraph) => <p class="lead">{paragraph}</p>)}
+    </div>
+    <div class="card-grid">
+      {
+        site.interests.map((interest) => (
+          <div class="card">
+            <h3 class="title-md">{interest.title}</h3>
+            <p>{interest.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container section" id="publications">
+    <div class="section-head">
+      <h2 class="display-md">Publications</h2>
+      <span class="muted small">{publications.length} {publications.length === 1 ? 'paper' : 'papers'}</span>
+    </div>
+    {
+      listings.length > 0 && (
+        <p class="muted small listings">
+          Also listed on{' '}
+          {listings.map((l, i) => (
+            <>
+              <a href={l.href}>{l.label}</a>
+              {i < listings.length - 1 ? ', ' : '.'}
+            </>
+          ))}
+        </p>
+      )
+    }
+    {
+      groups.map(([year, papers]) => (
+        <>
+          <h3 class="year-heading">{year}</h3>
+          <PublicationList papers={papers} />
+        </>
+      ))
+    }
+  </section>
+</BaseLayout>
+
+<style>
+  .statement {
+    max-width: 44rem;
+    margin-bottom: var(--space-xxl);
+  }
+
+  .listings {
+    margin: calc(-1 * var(--space-md)) 0 var(--space-xl);
+  }
+
+  .section {
+    padding-bottom: 0;
+  }
+</style>

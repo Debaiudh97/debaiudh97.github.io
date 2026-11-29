@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+
+const items = (await getCollection('notes')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const sections = [
+  { id: 'notes', title: 'Lecture notes', items: items.filter((i) => i.data.kind === 'notes') },
+  { id: 'talks', title: 'Talks', items: items.filter((i) => i.data.kind === 'talk') },
+].filter((s) => s.items.length > 0);
+---
+
+<BaseLayout title="Notes & Talks" description="Lecture notes, slides and talks.">
+  <header class="container page-head">
+    <p class="eyebrow">Notes & Talks</p>
+    <h1 class="display-lg">Notes and talks</h1>
+    <p class="lead">Lecture notes I have written up, and slides from talks.</p>
+  </header>
+
+  {sections.length === 0 && <p class="container muted">Nothing here yet.</p>}
+
+  {
+    sections.map((section) => (
+      <section class="container group" id={section.id}>
+        <h2 class="display-sm">{section.title}</h2>
+        <ul class="entry-list">
+          {section.items.map((item) => (
+            <li class="entry">
+              <h3 class="entry-title">{item.data.title}</h3>
+              <p class="entry-meta">
+                {item.data.venue && <span>{item.data.venue} · </span>}
+                <FormattedDate date={item.data.date} format="short" />
+              </p>
+              {item.data.description && <p class="entry-desc">{item.data.description}</p>}
+              {(item.data.pdf || item.data.slides || item.data.video) && (
+                <p class="entry-links">
+                  {item.data.pdf && <a href={item.data.pdf}>PDF</a>}
+                  {item.data.slides && <a href={item.data.slides}>Slides</a>}
+                  {item.data.video && <a href={item.data.video}>Video</a>}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</BaseLayout>
+
+<style>
+  .group + .group {
+    margin-top: var(--space-xxl);
+  }
+
+  .group h2 {
+    margin-bottom: var(--space-lg);
+  }
+</style>

@@ -1,0 +1,50 @@
+---
+import { isMe, type Publication } from '../lib/publications';
+
+interface Props {
+  papers: Publication[];
+}
+
+const { papers } = Astro.props;
+---
+
+<ul class="entry-list">
+  {
+    papers.map((p) => (
+      <li class="entry">
+        <h3 class="entry-title" set:html={p.titleHtml} />
+        <p class="entry-meta authors">
+          {p.authors.map((a, i) => (
+            <>
+              {isMe(a) ? <strong>{a}</strong> : a}
+              {i < p.authors.length - 1 ? ', ' : ''}
+            </>
+          ))}
+          {p.collaboration && <span> ({p.collaboration} Collaboration)</span>}
+        </p>
+        {(p.venue || p.note) && (
+          <p class="entry-meta">{[p.venue, p.note].filter(Boolean).join(' · ')}</p>
+        )}
+        <p class="entry-links">
+          {p.arxiv && (
+            <a href={`https://arxiv.org/abs/${p.arxiv}`}>
+              arXiv:{p.arxiv}
+              {p.primaryClass ? ` [${p.primaryClass}]` : ''}
+            </a>
+          )}
+          {p.doi && <a href={`https://doi.org/${p.doi}`}>Journal</a>}
+          {p.arxiv && <a href={`https://inspirehep.net/literature?q=${encodeURIComponent(`arxiv:${p.arxiv}`)}`}>INSPIRE</a>}
+          {p.arxiv && <a href={`https://arxiv.org/pdf/${p.arxiv}`}>PDF</a>}
+          {!p.arxiv && !p.doi && p.url && <a href={p.url}>Link</a>}
+        </p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .authors strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+</style>

@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import TagTabs from '../../components/TagTabs.astro';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+---
+
+<BaseLayout title="Blog" description="Posts on physics, mathematics and things learned along the way.">
+  <header class="container page-head">
+    <p class="eyebrow">Blog</p>
+    <h1 class="display-lg">Writing</h1>
+    <p class="lead">Explanations, calculations and notes to self. <a href="/rss.xml">Subscribe by RSS</a>.</p>
+  </header>
+
+  <section class="container">
+    <TagTabs posts={posts} />
+    <PostList posts={posts} />
+  </section>
+</BaseLayout>

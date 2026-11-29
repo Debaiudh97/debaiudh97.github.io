@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import PublicationList from '../components/PublicationList.astro';
+import { site, profileLinks } from '../data/site';
+import { getPosts } from '../lib/posts';
+import { publications, selectedPublications } from '../lib/publications';
+
+const posts = (await getPosts()).slice(0, 3);
+const papers = (selectedPublications.length ? selectedPublications : publications).slice(0, 3);
+const eyebrow = [site.role, site.affiliation].filter(Boolean).join(' · ');
+---
+
+<BaseLayout>
+  <section class:list={['container', 'hero', { 'with-photo': site.photo }]}>
+    <div class="hero-text">
+      <p class="eyebrow">{eyebrow}</p>
+      <h1 class="display-xl">{site.name}</h1>
+      <p class="tagline display-sm">{site.tagline}</p>
+      {site.bio.map((paragraph) => <p class="lead">{paragraph}</p>)}
+      <div class="button-row">
+        <a class="button button-primary" href="/research/">Research</a>
+        <a class="button button-secondary" href="/blog/">Read the blog</a>
+      </div>
+      {
+        (profileLinks.length > 0 || site.email) && (
+          <p class="profiles">
+            {profileLinks.map((link) => (
+              <a href={link.href} rel="me noopener">
+                {link.label}
+              </a>
+            ))}
+            {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+          </p>
+        )
+      }
+    </div>
+    {
+      site.photo && (
+        <div class="portrait">
+          <img src={site.photo} alt={`Portrait of ${site.name}`} width="480" height="560" />
+        </div>
+      )
+    }
+  </section>
+
+  <section class="container section">
+    <div class="section-head">
+      <h2 class="display-md">Research interests</h2>
+      <a href="/research/">More on research →</a>
+    </div>
+    <div class="card-grid">
+      {
+        site.interests.map((interest) => (
+          <div class="card">
+            <h3 class="title-md">{interest.title}</h3>
+            <p>{interest.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="section-head">
+      <h2 class="display-md">Recent writing</h2>
+      <a href="/blog/">All posts →</a>
+    </div>
+    <PostList posts={posts} />
+  </section>
+
+  {
+    papers.length > 0 && (
+      <section class="container section">
+        <div class="section-head">
+          <h2 class="display-md">Selected papers</h2>
+          <a href="/research/#publications">All papers →</a>
+        </div>
+        <PublicationList papers={papers} />
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: var(--space-section) 0;
+  }
+
+  .hero.with-photo {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: var(--space-xxl);
+    align-items: center;
+  }
+
+  .hero-text {
+    max-width: 46rem;
+  }
+
+  .tagline {
+    margin: var(--space-lg) 0 var(--space-lg);
+    color: var(--body-strong);
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-style: italic;
+  }
+
+  .lead {
+    max-width: 40rem;
+  }
+
+  .button-row {
+    margin-top: var(--space-xl);
+  }
+
+  .profiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-lg);
+    margin: var(--space-xl) 0 0;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .portrait img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 6 / 7;
+    object-fit: cover;
+    border-radius: var(--rounded-xl);
+    background: var(--surface-card);
+  }
+
+  @media (max-width: 800px) {
+    .hero.with-photo {
+      grid-template-columns: 1fr;
+    }
+
+    .portrait {
+      max-width: 320px;
+      order: -1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero {
+      padding-top: 56px;
+    }
+  }
+</style>

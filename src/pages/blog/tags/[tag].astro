@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostList from '../../../components/PostList.astro';
+import TagTabs from '../../../components/TagTabs.astro';
+import { getPosts, countTags, tagSlug } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return countTags(posts).map(({ tag, slug }) => ({
+    params: { tag: slug },
+    props: { tag, slug },
+  }));
+}
+
+const { tag, slug } = Astro.props;
+const all = await getPosts();
+const posts = all.filter((post) => post.data.tags.some((t) => tagSlug(t) === slug));
+---
+
+<BaseLayout title={`Posts tagged “${tag}”`} description={`Blog posts tagged ${tag}.`}>
+  <header class="container page-head">
+    <p class="eyebrow">Blog · Tag</p>
+    <h1 class="display-lg">{tag}</h1>
+  </header>
+
+  <section class="container">
+    <TagTabs posts={all} current={slug} />
+    <PostList posts={posts} />
+  </section>
+</BaseLayout>

@@ -1,0 +1,113 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import { site } from '../data/site';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || path.startsWith(href);
+---
+
+<header class="top-nav">
+  <div class="container bar">
+    <a class="wordmark" href="/">{site.name}</a>
+    <nav aria-label="Main">
+      <ul>
+        {
+          site.nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <ThemeToggle />
+  </div>
+</header>
+
+<style>
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--canvas) 88%, transparent);
+    backdrop-filter: saturate(1.4) blur(10px);
+    -webkit-backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--hairline-soft);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs) var(--space-lg);
+    min-height: 64px;
+  }
+
+  .wordmark {
+    margin-right: auto;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .wordmark:hover {
+    text-decoration: none;
+  }
+
+  ul {
+    display: flex;
+    gap: var(--space-xxs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: var(--rounded-md);
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  nav a:hover {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  nav a[aria-current='page'] {
+    color: var(--ink);
+    background: var(--surface-card);
+  }
+
+  /* Phones: name and theme button on the first row, links on a second row. */
+  @media (max-width: 640px) {
+    .bar {
+      flex-wrap: wrap;
+      padding-block: var(--space-xs);
+    }
+
+    nav {
+      order: 3;
+      width: 100%;
+      margin-inline: -12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .wordmark {
+      padding-block: 6px;
+    }
+  }
+</style>

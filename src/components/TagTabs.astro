@@ -1,0 +1,34 @@
+---
+import { countTags, type Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+  current?: string; // slug of the tag being viewed, if any
+}
+
+const { posts, current } = Astro.props;
+const tags = countTags(posts);
+---
+
+{
+  tags.length > 0 && (
+    <nav class="tabs" aria-label="Filter posts by tag">
+      <a class="tab" href="/blog/" aria-current={current ? undefined : 'page'}>
+        All
+      </a>
+      {tags.map(({ tag, slug, count }) => (
+        <a class="tab" href={`/blog/tags/${slug}/`} aria-current={current === slug ? 'page' : undefined}>
+          {tag} <span class="count">{count}</span>
+        </a>
+      ))}
+    </nav>
+  )
+}
+
+<style>
+  .count {
+    margin-left: 2px;
+    color: var(--muted-soft);
+    font-variant-numeric: tabular-nums;
+  }
+</style>

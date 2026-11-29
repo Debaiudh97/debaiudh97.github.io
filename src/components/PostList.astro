@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+}
+
+const { posts } = Astro.props;
+---
+
+{
+  posts.length === 0 ? (
+    <p class="muted">Nothing here yet.</p>
+  ) : (
+    <ul class="entry-list">
+      {posts.map((post) => (
+        <li class="entry">
+          <h3 class="entry-title">
+            <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+          </h3>
+          <p class="entry-meta">
+            <FormattedDate date={post.data.date} />
+            {post.data.tags.length > 0 && <span> · {post.data.tags.join(', ')}</span>}
+          </p>
+          <p class="entry-desc">{post.data.description}</p>
+        </li>
+      ))}
+    </ul>
+  )
+}
