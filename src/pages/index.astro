@@ -1,4 +1,6 @@
 ---
+import { existsSync } from 'node:fs';
+import katex from 'katex';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostList from '../components/PostList.astro';
 import PublicationList from '../components/PublicationList.astro';
@@ -8,50 +10,83 @@ import { publications, selectedPublications } from '../lib/publications';
 
 const posts = (await getPosts()).slice(0, 3);
 const papers = (selectedPublications.length ? selectedPublications : publications).slice(0, 3);
+
+const equation = site.equation.tex
+  ? katex.renderToString(site.equation.tex, { displayMode: true, throwOnError: false, strict: false })
+  : '';
+
+// The name is set one word to a line on the cover.
+const nameWords = site.name.split(' ');
+
+// The portrait is shown only once the image file is actually there.
+const hasPhoto = Boolean(site.photo) && existsSync(`public${site.photo}`);
 ---
 
 <BaseLayout>
-  <header class="page row opening">
-    <div class="main">
-      <h1>{site.name}</h1>
-      <p class="tagline">{site.tagline}</p>
-    </div>
-  </header>
+  <!-- The cover: who and where, the portrait, the equation, and where to go next. -->
+  <section class="cover on-cover">
+    <div class="page cover-grid">
+      <p class="report">
+        {
+          site.affiliation &&
+            (site.affiliationUrl ? <a href={site.affiliationUrl}>{site.affiliation}</a> : <span>{site.affiliation}</span>)
+        }
+        {site.location && <span>{site.location}</span>}
+        {site.role && <span>{site.role}</span>}
+      </p>
 
-  <section class="page row about">
-    <p class="side">
-      {site.role && <span>{site.role}</span>}
+      <h1>{nameWords.map((word) => <span>{word} </span>)}</h1>
+      <p class="tagline">{site.tagline}</p>
+
       {
-        site.affiliation &&
-          (site.affiliationUrl ? (
-            <a href={site.affiliationUrl}>{site.affiliation}</a>
-          ) : (
-            <span>{site.affiliation}</span>
-          ))
-      }
-      {site.location && <span>{site.location}</span>}
-    </p>
-    <div class="main">
-      {site.photo && <img class="portrait" src={site.photo} alt={`Portrait of ${site.name}`} width="160" height="200" />}
-      {site.bio.map((paragraph) => <p>{paragraph}</p>)}
-      {
-        (profileLinks.length > 0 || site.email) && (
-          <ul class="inline-links">
-            {site.email && (
-              <li>
-                <a href={`mailto:${site.email}`}>{site.email}</a>
-              </li>
-            )}
-            {profileLinks.map((link) => (
-              <li>
-                <a href={link.href} rel="me noopener">
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+        hasPhoto && (
+          <figure class="plate portrait">
+            <img src={site.photo} alt={`Portrait of ${site.name}`} width="480" height="600" />
+          </figure>
         )
       }
+
+      {
+        equation && (
+          <figure class="plate equation">
+            <div class="formula" set:html={equation} />
+            <figcaption>
+              {site.equation.caption}
+              <span class="eqno">Eq. (1)</span>
+            </figcaption>
+          </figure>
+        )
+      }
+
+      <nav class="contents" aria-label="Start here">
+        <a href="/cv/">Curriculum vitae</a>
+        <a href="/research/#publications">Papers</a>
+        {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+        {profileLinks.slice(0, 1).map((link) => (
+          <a href={link.href} rel="me noopener">
+            {link.label}
+          </a>
+        ))}
+      </nav>
+    </div>
+  </section>
+
+  <section class="page row about">
+    <div class="side">
+      <ul class="profiles">
+        {
+          profileLinks.map((link) => (
+            <li>
+              <a href={link.href} rel="me noopener">
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="main">
+      {site.bio.map((paragraph) => <p>{paragraph}</p>)}
     </div>
   </section>
 
@@ -110,38 +145,246 @@ const papers = (selectedPublications.length ? selectedPublications : publication
 </BaseLayout>
 
 <style>
-  .opening {
-    padding-top: 3.5rem;
+  /* ----- the cover ----- */
+
+  .cover {
+    background: var(--cover);
+    color: var(--cover-ink);
+    padding-bottom: 2rem;
+  }
+
+  .cover-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(11rem, min(21vw, 27vh), 17rem);
+    grid-template-areas:
+      'name report'
+      'name portrait'
+      'tagline portrait'
+      'equation equation'
+      'contents contents';
+    grid-template-rows: auto auto 1fr auto auto;
+    column-gap: 3rem;
+    /* The cover fills the screen under the band, so the contents line sits on its bottom edge. */
+    min-height: min(calc(100svh - 6.75rem), 56rem);
+    padding-top: 1.25rem;
+  }
+
+  /* The report line: where this comes from, typed in the corner as on an institute preprint. */
+  .report {
+    grid-area: report;
+    margin: 0 0 1.25rem;
+    font-family: var(--font-type);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    text-align: right;
+  }
+
+  .report > * {
+    display: block;
+  }
+
+  .cover a {
+    color: var(--cover-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.22em;
+  }
+
+  .cover a:hover {
+    text-decoration-thickness: 0.14em;
   }
 
   h1 {
-    font-size: clamp(3rem, 8vw, var(--step-6));
-    line-height: 1;
-    letter-spacing: -0.02em;
-    white-space: nowrap;
+    grid-area: name;
+    align-self: end;
+    font-size: clamp(4.25rem, min(13vw, 17.5vh), 10.5rem);
+    font-weight: 500;
+    line-height: 0.88;
+    letter-spacing: -0.04em;
+    margin-left: -0.04em;
+  }
+
+  h1 span {
+    display: block;
   }
 
   .tagline {
-    margin: 1.25rem 0 0;
-    color: var(--ink-soft);
-    font-size: var(--step-3);
-    font-style: italic;
-    line-height: 1.35;
+    grid-area: tagline;
+    max-width: 30ch;
+    margin: 1.5rem 0 0;
+    font-size: clamp(var(--step-2), 2vw, 1.75rem);
+    line-height: 1.3;
     text-wrap: balance;
   }
 
-  /* ----- about ----- */
-
-  .about {
-    margin-top: 3.5rem;
+  /* A plate: a panel with a full ink border that holds a picture or the equation. */
+  .plate {
+    margin: 0;
+    background: var(--plate);
+    color: var(--plate-ink);
+    border: 1.5px solid var(--cover-ink);
   }
 
-  .about .side {
+  .portrait {
+    grid-area: portrait;
+    align-self: start;
+    padding: 0.75rem;
+  }
+
+  .portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  .equation {
+    grid-area: equation;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    align-items: center;
+    column-gap: 2.5rem;
+    margin-top: clamp(1.25rem, 3vh, 2.25rem);
+    padding: clamp(0.9rem, 2.4vh, 2rem) clamp(1rem, 3vw, 2.5rem);
+  }
+
+  .formula {
+    font-size: clamp(0.95rem, 2.5vw, 2.1rem);
+  }
+
+  .formula :global(.katex-display) {
     margin: 0;
   }
 
-  .about .side > * {
+  .equation figcaption {
+    font-size: var(--step-0);
+    font-style: italic;
+    line-height: 1.45;
+    text-align: right;
+  }
+
+  .eqno {
     display: block;
+    margin-top: 0.4rem;
+    font-family: var(--font-type);
+    font-size: 0.875rem;
+    font-style: normal;
+  }
+
+  /* The contents line: the four things a visitor comes for. */
+  .contents {
+    grid-area: contents;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 2.5rem;
+    margin-top: 1.75rem;
+    padding-top: 1.1rem;
+    border-top: 1.5px solid var(--cover-ink);
+    font-size: var(--step-2);
+  }
+
+  /* Opening the preprint: as you scroll, the cover's contents hold back while its bottom
+     edge rises over them, so the inside page slides up over the cover. The plates hold
+     back a little less than the name, which gives the cover some depth. */
+  @keyframes hold-back {
+    to {
+      translate: 0 32svh;
+    }
+  }
+
+  @keyframes hold-back-less {
+    to {
+      translate: 0 -7svh;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .cover {
+        overflow: clip;
+        view-timeline: --cover block;
+      }
+
+      .cover-grid {
+        animation: hold-back linear both;
+        animation-timeline: --cover;
+        animation-range: exit-crossing 0% exit-crossing 100%;
+      }
+
+      .plate {
+        animation: hold-back-less linear both;
+        animation-timeline: --cover;
+        animation-range: exit-crossing 0% exit-crossing 100%;
+      }
+    }
+  }
+
+  /* At night the cover and the inside page are both dark, so a rule closes the cover. */
+  :global([data-theme='dark']) .cover {
+    border-bottom: 1.5px solid var(--cover-ink);
+  }
+
+  @media (max-width: 800px) {
+    .cover-grid {
+      grid-template-columns: minmax(0, 1fr) 8.5rem;
+      grid-template-areas:
+        'name name'
+        'tagline portrait'
+        'report portrait'
+        'equation equation'
+        'contents contents';
+      grid-template-rows: auto auto 1fr auto auto;
+      min-height: 0;
+      column-gap: 1.25rem;
+      padding-top: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(4rem, 21vw, 7rem);
+    }
+
+    .tagline {
+      margin-top: 1.25rem;
+      font-size: var(--step-1);
+    }
+
+    .report {
+      margin: 0.9rem 0 0;
+      font-size: 0.875rem;
+      text-align: left;
+    }
+
+    .portrait {
+      margin-top: 1.25rem;
+      padding: 0.4rem;
+    }
+
+    .equation {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0.9rem;
+      margin-top: 1.5rem;
+    }
+
+    .formula {
+      font-size: clamp(0.8rem, 4.2vw, 1.4rem);
+    }
+
+    .equation figcaption {
+      text-align: left;
+    }
+
+    .contents {
+      gap: 0.4rem 1.5rem;
+      font-size: var(--step-1);
+    }
+  }
+
+  /* ----- the first inside page ----- */
+
+  .about {
+    margin-top: 4rem;
   }
 
   .about .main p:first-of-type {
@@ -149,15 +392,14 @@ const papers = (selectedPublications.length ? selectedPublications : publication
     line-height: 1.5;
   }
 
-  .about .inline-links {
-    margin-top: 1.5rem;
+  .about .main p:last-child {
+    margin-bottom: 0;
   }
 
-  .portrait {
-    float: right;
-    width: 9rem;
-    height: auto;
-    margin: 0.4rem 0 1rem 1.5rem;
+  .profiles {
+    margin: 0.2rem 0 0;
+    padding: 0;
+    list-style: none;
   }
 
   /* ----- sections ----- */
@@ -165,6 +407,7 @@ const papers = (selectedPublications.length ? selectedPublications : publication
   .section-title {
     margin-bottom: 1.5rem;
     font-size: var(--step-3);
+    font-weight: 500;
     line-height: 1.3;
   }
 
@@ -186,16 +429,14 @@ const papers = (selectedPublications.length ? selectedPublications : publication
   }
 
   @media (max-width: 800px) {
-    .opening {
-      padding-top: 2rem;
-    }
-
     .about {
-      margin-top: 2.25rem;
+      margin-top: 2.5rem;
     }
 
-    .about .side {
-      margin-bottom: 0.75rem;
+    .profiles {
+      display: flex;
+      gap: 1.4rem;
+      margin-bottom: 1rem;
     }
 
     .interests dt {

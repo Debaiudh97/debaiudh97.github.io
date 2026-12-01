@@ -28,8 +28,16 @@ export const site = {
     'Previously, I completed my Integrated MSc in Physical Sciences at the National Institute of Science Education and Research (NISER), Bhubaneswar. My broad academic interests lie in string theory, quantum gravity, and quantum field theory.',
   ],
 
-  // Put a portrait at public/images/portrait.jpg and set this to '/images/portrait.jpg'.
-  photo: '',
+  // The equation set in the plate on the home page's cover, in LaTeX,
+  // with a one-line caption. Set tex to '' to remove the blackboard.
+  equation: {
+    tex: String.raw`S = -\frac{1}{4\pi\alpha'} \int d^2\sigma \, \sqrt{-h}\; h^{ab}\, \partial_a X^\mu \, \partial_b X_\mu`,
+    caption: 'The Polyakov action: a string sweeping out a surface in spacetime.',
+  },
+
+  // Your portrait. Save the image at public/images/portrait.jpg and it appears on the
+  // home page; until that file exists, nothing is shown.
+  photo: '/images/portrait.jpg',
 
   // Optional. Each entry is { title: '...', text: '...' } and appears under "What I work on".
   interests: [] as Interest[],

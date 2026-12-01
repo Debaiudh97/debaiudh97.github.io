@@ -19,7 +19,8 @@ Then open http://localhost:4321. The page reloads as you edit.
 
 | To change…                         | Edit…                                         |
 | ---------------------------------- | --------------------------------------------- |
-| Name, bio, links, interests        | `src/data/site.ts`                            |
+| Name, bio, links, interests, home-page equation | `src/data/site.ts`               |
+| Portrait                           | save as `public/images/portrait.jpg`          |
 | CV entries                         | `src/data/cv.ts`                              |
 | Publications                       | `src/data/publications.bib`                   |
 | Blog posts                         | `src/content/blog/` (one file per post)       |

@@ -6,43 +6,61 @@ const path = Astro.url.pathname;
 const isCurrent = (href: string) => path === href || path.startsWith(href);
 ---
 
-<header class="page masthead">
-  <a class="name" href="/" aria-current={path === '/' ? 'page' : undefined}>{site.name}</a>
-  <nav aria-label="Main">
-    <ul>
-      {
-        site.nav.map((item) => (
-          <li>
-            <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-              {item.label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </nav>
-  <ThemeToggle />
+<!-- The band of cover stock at the top of every page. -->
+<header class="band on-cover">
+  <div class="page masthead">
+    <a class="name" href="/" aria-current={path === '/' ? 'page' : undefined}>{site.name}</a>
+    <nav aria-label="Main">
+      <ul>
+        {
+          site.nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <ThemeToggle />
+  </div>
 </header>
 
 <style>
+  .band {
+    background: var(--cover);
+    color: var(--cover-ink);
+  }
+
   .masthead {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0.25rem 2rem;
-    padding-block: 1.5rem;
+    padding-block: 1.35rem;
   }
 
   .name {
     margin-right: auto;
-    color: var(--ink);
-    font-size: var(--step-2);
+    color: var(--cover-ink);
+    font-size: var(--step-3);
+    font-weight: 600;
+    letter-spacing: -0.015em;
     white-space: nowrap;
   }
 
-  /* On the home page the name is already the headline, so the masthead copy steps back. */
+  .name:hover {
+    color: var(--cover-ink);
+  }
+
+  /* On the home page the name is the cover's headline, so the menu moves to the left edge. */
   .name[aria-current='page'] {
-    visibility: hidden;
+    display: none;
+  }
+
+  .name[aria-current='page'] + nav {
+    margin-right: auto;
   }
 
   ul {
@@ -55,37 +73,52 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
   }
 
   nav a {
-    color: var(--ink);
-    font-size: var(--step-0);
+    color: var(--cover-ink);
+    font-size: var(--step-1);
     white-space: nowrap;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 0.12em;
+    text-underline-offset: 0.28em;
+    transition: text-decoration-color 0.15s ease-out;
   }
 
   nav a:hover {
-    color: var(--link);
+    color: var(--cover-ink);
+    text-decoration-color: currentColor;
   }
 
+  /* The mark: the same stamp-ink underline that marks your name in author lists. */
   nav a[aria-current='page'] {
-    font-style: italic;
-    text-decoration: underline;
-    text-decoration-thickness: 0.06em;
+    text-decoration-color: var(--accent);
   }
 
   @media (max-width: 800px) {
     .masthead {
       padding-block: 1rem;
+      gap: 0.25rem 1.25rem;
     }
 
-    /* Keep the name in the flow on phones so the links sit on their own line. */
-    .name[aria-current='page'] {
-      display: none;
+    .masthead {
+      gap: 0.25rem 1rem;
     }
 
     nav {
-      margin-right: auto;
+      order: 3;
+      flex-basis: 100%;
+    }
+
+    .name[aria-current='page'] + nav {
+      order: 0;
+      flex-basis: auto;
     }
 
     ul {
-      gap: 0.25rem 1.25rem;
+      gap: 0.25rem 1rem;
+    }
+
+    nav a {
+      font-size: var(--step-0);
     }
   }
 </style>

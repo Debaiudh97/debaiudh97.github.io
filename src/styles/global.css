@@ -1,25 +1,30 @@
 /* The design system is described in DESIGN.md at the project root.
-   In short: a typeset page (white paper, blue-black ink, one serif family),
-   a margin column for dates and section names, and one blackboard. */
+   In short: the site is a preprint. A yellow card cover (the home page and the
+   band at the top of every page), white inside pages, black ink, one violet mark. */
 
 :root {
-  /* colour */
-  --paper: #ffffff;
-  --ink: #141b2b; /* blue-black, like fountain-pen ink */
-  --ink-soft: #3a4252;
-  --muted: #5d6573;
-  --rule: #d6d9de;
-  --wash: #f1f3f5; /* inline code, quiet fills */
-  --link: #1f3fa6; /* the dark blue of links in a typeset paper */
-  --link-hover: #142a73;
-  --slate: #22302c; /* the blackboard */
-  --slate-edge: #22302c;
-  --chalk: #eef0e8;
-  --chalk-soft: #b4bdb5;
-  --chalk-yellow: #f2d16b;
+  /* colour: cover stock, black ink, and one second ink (stamp violet) for links and marks */
+  --cover: #f5c400; /* the yellow card cover */
+  --cover-ink: #17140c;
+  --cover-soft: #4a3f0a; /* secondary text on the cover, tinted from the stock */
+  --plate: #ffffff; /* panels that hold the portrait and the equation */
+  --plate-ink: #17140c;
+  --paper: #ffffff; /* inside pages */
+  --ink: #17140c;
+  --ink-soft: #3a3629;
+  --muted: #6a6455;
+  --rule: #d8d3c4;
+  --wash: #f5f1e4; /* inline code, quiet fills */
+  --link: #2b3a9e; /* stamp violet */
+  --link-hover: #1b2670;
+  --accent: #2b3a9e; /* the mark: current page, your name in author lists, the stamp */
+  --slate: #17140c; /* code blocks */
+  --slate-edge: #17140c;
+  --code-ink: #f3ecd6;
 
-  /* type: one family for everything except code */
+  /* type: one serif for everything; a typewriter face for the report line, dates and identifiers */
   --font-text: 'STIX Two Text Variable', 'STIX Two Text', 'Times New Roman', Times, serif;
+  --font-type: 'Courier Prime', 'Courier New', Courier, monospace;
   --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* a classical scale, in rem (root is 16px, body text is 18px) */
@@ -42,18 +47,25 @@
   color-scheme: light;
 }
 
-/* Dark theme: the whole site becomes the blackboard. */
+/* Dark theme: the same stock at night. The cover goes black with yellow ink,
+   and the plates become the yellow card. */
 :root[data-theme='dark'] {
-  --paper: #18211f;
-  --ink: #eef0e8;
-  --ink-soft: #d3d8cf;
-  --muted: #9aa49c;
-  --rule: #35423e;
-  --wash: #22302c;
-  --link: #a9c7f5; /* blue chalk */
-  --link-hover: #cfe0fb;
-  --slate: #1f2b28;
-  --slate-edge: #3b4a45;
+  --cover: #0e0c07;
+  --cover-ink: #f5c400;
+  --cover-soft: #cfa91c;
+  --plate: #f5c400;
+  --plate-ink: #17140c;
+  --paper: #15120b;
+  --ink: #f1e9d2;
+  --ink-soft: #d6cdb4;
+  --muted: #a39a80;
+  --rule: #3a3424;
+  --wash: #221d11;
+  --link: #b3bcff;
+  --link-hover: #d5daff;
+  --accent: #b3bcff;
+  --slate: #0e0c07;
+  --slate-edge: #3a3424;
   color-scheme: dark;
 }
 
@@ -78,6 +90,7 @@ body {
   flex-direction: column;
   background: var(--paper);
   color: var(--ink);
+  accent-color: var(--link);
   font-family: var(--font-text);
   font-size: var(--step-1);
   line-height: 1.6;
@@ -128,8 +141,24 @@ img {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--chalk-yellow) 55%, transparent);
-  color: inherit;
+  background: var(--cover);
+  color: var(--cover-ink);
+}
+
+/* On the cover the selection inverts, since yellow on yellow would not show. */
+.on-cover ::selection,
+.on-cover::selection {
+  background: var(--cover-ink);
+  color: var(--cover);
+}
+
+.on-cover :focus-visible {
+  outline-color: var(--cover-ink);
+}
+
+html {
+  caret-color: var(--link);
+  scrollbar-color: var(--muted) var(--paper);
 }
 
 /* ---------- the page grid ---------- */
@@ -164,6 +193,8 @@ img {
 }
 
 .side.numeric {
+  font-family: var(--font-type);
+  font-size: 0.9375rem;
   font-variant-numeric: lining-nums tabular-nums;
 }
 
@@ -189,9 +220,10 @@ img {
 }
 
 .page-title h1 {
-  font-size: var(--step-5);
-  line-height: 1.1;
-  letter-spacing: -0.015em;
+  font-size: clamp(var(--step-5), 7vw, var(--step-6));
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.025em;
 }
 
 .page-title .intro {
@@ -231,7 +263,7 @@ img {
   }
 
   .page-title h1 {
-    font-size: var(--step-4);
+    font-size: var(--step-5);
   }
 }
 
@@ -300,6 +332,7 @@ img {
 .inline-links [aria-current='page'] {
   color: var(--ink);
   text-decoration: underline;
+  text-decoration-color: var(--accent);
   text-decoration-thickness: 0.09em;
 }
 
@@ -324,6 +357,7 @@ img {
 
 .prose h2 {
   margin-top: 2.4em;
+  font-weight: 500;
   font-size: var(--step-3);
   line-height: 1.3;
 }
@@ -376,6 +410,7 @@ img {
 .prose blockquote {
   margin-inline: 0;
   padding-left: 1.5em;
+  border-left: 1.5px solid var(--ink);
   color: var(--ink-soft);
   font-style: italic;
 }
@@ -405,11 +440,12 @@ img {
   font-size: 0.8em;
 }
 
-/* Code blocks are written on the board. */
+/* Code blocks are always dark, in both themes. */
 .prose pre {
   padding: 1.25rem 1.5rem;
   overflow-x: auto;
   background: var(--slate) !important;
+  color: var(--code-ink);
   border: 1px solid var(--slate-edge);
   border-radius: 3px;
   font-family: var(--font-mono);
@@ -504,4 +540,45 @@ img {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* ---------- motion on scroll ----------
+   Tied to the scroll position itself (no script). Browsers without scroll-driven
+   animation, and visitors who ask for reduced motion, get the still page. */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Entries, and the lines of the first inside page, come up into place as they enter. */
+    .entry,
+    .about .main > p,
+    .about .side,
+    .more {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+
+    /* The rule that closes the page draws itself from the left. */
+    .colophon .row {
+      animation: draw-rule linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes draw-rule {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }

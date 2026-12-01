@@ -1,0 +1,551 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T10:31:33+00:00",
+  "title": "Design System: Debaiudh Das",
+  "extensions": {
+    "colorMeta": {
+      "cover": {
+        "role": "primary",
+        "displayName": "Cover Stock Yellow",
+        "canonical": "#f5c400",
+        "tonalRamp": [
+          "oklch(15% 0.078 90)",
+          "oklch(27% 0.106 90)",
+          "oklch(38% 0.132 90)",
+          "oklch(50% 0.16 90)",
+          "oklch(62% 0.155 90)",
+          "oklch(73% 0.129 90)",
+          "oklch(85% 0.101 90)",
+          "oklch(95% 0.078 90)"
+        ]
+      },
+      "cover-ink": {
+        "role": "neutral",
+        "displayName": "Press Black",
+        "canonical": "#17140c",
+        "tonalRamp": [
+          "oklch(15% 0.007 90)",
+          "oklch(27% 0.01 90)",
+          "oklch(38% 0.012 90)",
+          "oklch(50% 0.015 90)",
+          "oklch(62% 0.014 90)",
+          "oklch(73% 0.012 90)",
+          "oklch(85% 0.009 90)",
+          "oklch(95% 0.007 90)"
+        ]
+      },
+      "cover-soft": {
+        "role": "neutral",
+        "displayName": "Cover Shade",
+        "canonical": "#4a3f0a",
+        "tonalRamp": [
+          "oklch(15% 0.032 97)",
+          "oklch(27% 0.043 97)",
+          "oklch(38% 0.054 97)",
+          "oklch(50% 0.065 97)",
+          "oklch(62% 0.063 97)",
+          "oklch(73% 0.053 97)",
+          "oklch(85% 0.041 97)",
+          "oklch(95% 0.032 97)"
+        ]
+      },
+      "plate": {
+        "role": "neutral",
+        "displayName": "Plate White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.0 90)",
+          "oklch(27% 0.0 90)",
+          "oklch(38% 0.0 90)",
+          "oklch(50% 0.0 90)",
+          "oklch(62% 0.0 90)",
+          "oklch(73% 0.0 90)",
+          "oklch(85% 0.0 90)",
+          "oklch(95% 0.0 90)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.0 90)",
+          "oklch(27% 0.0 90)",
+          "oklch(38% 0.0 90)",
+          "oklch(50% 0.0 90)",
+          "oklch(62% 0.0 90)",
+          "oklch(73% 0.0 90)",
+          "oklch(85% 0.0 90)",
+          "oklch(95% 0.0 90)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Press Black",
+        "canonical": "#17140c",
+        "tonalRamp": [
+          "oklch(15% 0.007 90)",
+          "oklch(27% 0.01 90)",
+          "oklch(38% 0.012 90)",
+          "oklch(50% 0.015 90)",
+          "oklch(62% 0.014 90)",
+          "oklch(73% 0.012 90)",
+          "oklch(85% 0.009 90)",
+          "oklch(95% 0.007 90)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Warm Soft Black",
+        "canonical": "#3a3629",
+        "tonalRamp": [
+          "oklch(15% 0.01 93)",
+          "oklch(27% 0.014 93)",
+          "oklch(38% 0.017 93)",
+          "oklch(50% 0.021 93)",
+          "oklch(62% 0.02 93)",
+          "oklch(73% 0.017 93)",
+          "oklch(85% 0.013 93)",
+          "oklch(95% 0.01 93)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Margin Grey",
+        "canonical": "#6a6455",
+        "tonalRamp": [
+          "oklch(15% 0.011 89)",
+          "oklch(27% 0.015 89)",
+          "oklch(38% 0.019 89)",
+          "oklch(50% 0.023 89)",
+          "oklch(62% 0.022 89)",
+          "oklch(73% 0.018 89)",
+          "oklch(85% 0.014 89)",
+          "oklch(95% 0.011 89)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Soft Rule",
+        "canonical": "#d8d3c4",
+        "tonalRamp": [
+          "oklch(15% 0.01 92)",
+          "oklch(27% 0.013 92)",
+          "oklch(38% 0.016 92)",
+          "oklch(50% 0.02 92)",
+          "oklch(62% 0.019 92)",
+          "oklch(73% 0.016 92)",
+          "oklch(85% 0.012 92)",
+          "oklch(95% 0.01 92)"
+        ]
+      },
+      "wash": {
+        "role": "neutral",
+        "displayName": "Paper Wash",
+        "canonical": "#f5f1e4",
+        "tonalRamp": [
+          "oklch(15% 0.008 93)",
+          "oklch(27% 0.011 93)",
+          "oklch(38% 0.014 93)",
+          "oklch(50% 0.017 93)",
+          "oklch(62% 0.016 93)",
+          "oklch(73% 0.013 93)",
+          "oklch(85% 0.01 93)",
+          "oklch(95% 0.008 93)"
+        ]
+      },
+      "stamp-violet": {
+        "role": "secondary",
+        "displayName": "Stamp Violet",
+        "canonical": "#2b3a9e",
+        "tonalRamp": [
+          "oklch(15% 0.074 271)",
+          "oklch(27% 0.1 271)",
+          "oklch(38% 0.124 271)",
+          "oklch(50% 0.151 271)",
+          "oklch(62% 0.146 271)",
+          "oklch(73% 0.122 271)",
+          "oklch(85% 0.096 271)",
+          "oklch(95% 0.074 271)"
+        ]
+      },
+      "stamp-violet-hover": {
+        "role": "secondary",
+        "displayName": "Stamp Violet, hover",
+        "canonical": "#1b2670",
+        "tonalRamp": [
+          "oklch(15% 0.058 271)",
+          "oklch(27% 0.079 271)",
+          "oklch(38% 0.098 271)",
+          "oklch(50% 0.119 271)",
+          "oklch(62% 0.115 271)",
+          "oklch(73% 0.096 271)",
+          "oklch(85% 0.075 271)",
+          "oklch(95% 0.058 271)"
+        ]
+      },
+      "slate": {
+        "role": "neutral",
+        "displayName": "Code Slate",
+        "canonical": "#17140c",
+        "tonalRamp": [
+          "oklch(15% 0.007 90)",
+          "oklch(27% 0.01 90)",
+          "oklch(38% 0.012 90)",
+          "oklch(50% 0.015 90)",
+          "oklch(62% 0.014 90)",
+          "oklch(73% 0.012 90)",
+          "oklch(85% 0.009 90)",
+          "oklch(95% 0.007 90)"
+        ]
+      },
+      "code-ink": {
+        "role": "neutral",
+        "displayName": "Code Cream",
+        "canonical": "#f3ecd6",
+        "tonalRamp": [
+          "oklch(15% 0.014 92)",
+          "oklch(27% 0.019 92)",
+          "oklch(38% 0.023 92)",
+          "oklch(50% 0.028 92)",
+          "oklch(62% 0.027 92)",
+          "oklch(73% 0.023 92)",
+          "oklch(85% 0.018 92)",
+          "oklch(95% 0.014 92)"
+        ]
+      },
+      "night-cover": {
+        "role": "neutral",
+        "displayName": "Night Cover",
+        "canonical": "#0e0c07",
+        "tonalRamp": [
+          "oklch(15% 0.005 90)",
+          "oklch(27% 0.007 90)",
+          "oklch(38% 0.009 90)",
+          "oklch(50% 0.01 90)",
+          "oklch(62% 0.01 90)",
+          "oklch(73% 0.008 90)",
+          "oklch(85% 0.007 90)",
+          "oklch(95% 0.005 90)"
+        ]
+      },
+      "night-cover-soft": {
+        "role": "neutral",
+        "displayName": "Night Cover Shade",
+        "canonical": "#cfa91c",
+        "tonalRamp": [
+          "oklch(15% 0.067 92)",
+          "oklch(27% 0.091 92)",
+          "oklch(38% 0.113 92)",
+          "oklch(50% 0.137 92)",
+          "oklch(62% 0.133 92)",
+          "oklch(73% 0.111 92)",
+          "oklch(85% 0.087 92)",
+          "oklch(95% 0.067 92)"
+        ]
+      },
+      "night-paper": {
+        "role": "neutral",
+        "displayName": "Night Paper",
+        "canonical": "#15120b",
+        "tonalRamp": [
+          "oklch(15% 0.007 88)",
+          "oklch(27% 0.009 88)",
+          "oklch(38% 0.011 88)",
+          "oklch(50% 0.013 88)",
+          "oklch(62% 0.013 88)",
+          "oklch(73% 0.011 88)",
+          "oklch(85% 0.008 88)",
+          "oklch(95% 0.007 88)"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#f1e9d2",
+        "tonalRamp": [
+          "oklch(15% 0.014 91)",
+          "oklch(27% 0.02 91)",
+          "oklch(38% 0.024 91)",
+          "oklch(50% 0.029 91)",
+          "oklch(62% 0.029 91)",
+          "oklch(73% 0.024 91)",
+          "oklch(85% 0.019 91)",
+          "oklch(95% 0.014 91)"
+        ]
+      },
+      "night-ink-soft": {
+        "role": "neutral",
+        "displayName": "Night Soft Ink",
+        "canonical": "#d6cdb4",
+        "tonalRamp": [
+          "oklch(15% 0.016 91)",
+          "oklch(27% 0.022 91)",
+          "oklch(38% 0.027 91)",
+          "oklch(50% 0.033 91)",
+          "oklch(62% 0.032 91)",
+          "oklch(73% 0.027 91)",
+          "oklch(85% 0.021 91)",
+          "oklch(95% 0.016 91)"
+        ]
+      },
+      "night-muted": {
+        "role": "neutral",
+        "displayName": "Night Margin Grey",
+        "canonical": "#a39a80",
+        "tonalRamp": [
+          "oklch(15% 0.017 91)",
+          "oklch(27% 0.024 91)",
+          "oklch(38% 0.029 91)",
+          "oklch(50% 0.036 91)",
+          "oklch(62% 0.034 91)",
+          "oklch(73% 0.029 91)",
+          "oklch(85% 0.023 91)",
+          "oklch(95% 0.017 91)"
+        ]
+      },
+      "night-rule": {
+        "role": "neutral",
+        "displayName": "Night Rule",
+        "canonical": "#3a3424",
+        "tonalRamp": [
+          "oklch(15% 0.013 90)",
+          "oklch(27% 0.017 90)",
+          "oklch(38% 0.021 90)",
+          "oklch(50% 0.026 90)",
+          "oklch(62% 0.025 90)",
+          "oklch(73% 0.021 90)",
+          "oklch(85% 0.016 90)",
+          "oklch(95% 0.013 90)"
+        ]
+      },
+      "night-wash": {
+        "role": "neutral",
+        "displayName": "Night Wash",
+        "canonical": "#221d11",
+        "tonalRamp": [
+          "oklch(15% 0.01 88)",
+          "oklch(27% 0.014 88)",
+          "oklch(38% 0.017 88)",
+          "oklch(50% 0.021 88)",
+          "oklch(62% 0.021 88)",
+          "oklch(73% 0.017 88)",
+          "oklch(85% 0.013 88)",
+          "oklch(95% 0.01 88)"
+        ]
+      },
+      "night-violet": {
+        "role": "secondary",
+        "displayName": "Night Violet",
+        "canonical": "#b3bcff",
+        "tonalRamp": [
+          "oklch(15% 0.043 278)",
+          "oklch(27% 0.059 278)",
+          "oklch(38% 0.073 278)",
+          "oklch(50% 0.089 278)",
+          "oklch(62% 0.086 278)",
+          "oklch(73% 0.072 278)",
+          "oklch(85% 0.056 278)",
+          "oklch(95% 0.043 278)"
+        ]
+      },
+      "night-violet-hover": {
+        "role": "secondary",
+        "displayName": "Night Violet, hover",
+        "canonical": "#d5daff",
+        "tonalRamp": [
+          "oklch(15% 0.023 279)",
+          "oklch(27% 0.032 279)",
+          "oklch(38% 0.039 279)",
+          "oklch(50% 0.048 279)",
+          "oklch(62% 0.046 279)",
+          "oklch(73% 0.038 279)",
+          "oklch(85% 0.03 279)",
+          "oklch(95% 0.023 279)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name on the cover, one word per line. Home page only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The title of an inside page or post."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings on a page and second-level headings in a post."
+      },
+      "entry-title": {
+        "displayName": "Entry title",
+        "purpose": "Title of a paper, post or note in a list."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Intro under a page title, first bio paragraph, tagline and contents line."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text in a 38rem column, old-style figures."
+      },
+      "marginalia": {
+        "displayName": "Marginalia",
+        "purpose": "Margin text, fine print, captions, link rows."
+      },
+      "label": {
+        "displayName": "Typewriter label",
+        "purpose": "Report line, dates and years in the margin, equation number, theme switch."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Code blocks in posts."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "menu-underline",
+        "value": "text-decoration-color 0.15s ease-out",
+        "purpose": "The underline under a menu link fades in on hover. The only transition on the site."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "800px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Band and menu",
+      "kind": "nav",
+      "refersTo": "band",
+      "description": "The strip of cover stock at the top of every page: name, menu, theme switch. The current page keeps a violet underline.",
+      "html": "<header class=\"ds-band\"><a class=\"ds-band-name\" href=\"#\">Debaiudh Das</a><nav><a href=\"#\" aria-current=\"page\">Research</a><a href=\"#\">Writing</a><a href=\"#\">Notes</a><a href=\"#\">CV</a></nav><button class=\"ds-toggle\" type=\"button\">Dark</button></header>",
+      "css": ".ds-band { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 2rem; padding: 1.35rem 2rem; background: var(--cover); color: var(--cover-ink); font-family: var(--font-text); } .ds-band-name { margin-right: auto; color: var(--cover-ink); font-size: 1.5rem; font-weight: 600; letter-spacing: -0.015em; text-decoration: none; } .ds-band nav { display: flex; gap: 0.25rem 1.75rem; } .ds-band nav a { color: var(--cover-ink); font-size: 1.125rem; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 0.12em; text-underline-offset: 0.28em; transition: text-decoration-color 0.15s ease-out; } .ds-band nav a:hover { text-decoration-color: currentColor; } .ds-band nav a[aria-current=\"page\"] { text-decoration-color: var(--accent); } .ds-band :focus-visible { outline: 2px solid var(--cover-ink); outline-offset: 3px; } .ds-toggle { padding: 0; background: none; border: 0; color: var(--cover-soft); font-family: var(--font-type); font-size: 0.9375rem; cursor: pointer; } .ds-toggle:hover { color: var(--cover-ink); text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 0.06em; }"
+    },
+    {
+      "name": "Theme switch",
+      "kind": "button",
+      "refersTo": "theme-toggle",
+      "description": "A typewritten word naming the theme you would switch to. The only button on the site.",
+      "html": "<div class=\"ds-toggle-stock\"><button class=\"ds-theme-toggle\" type=\"button\">Dark</button></div>",
+      "css": ".ds-toggle-stock { padding: 1rem 1.5rem; background: var(--cover); } .ds-theme-toggle { padding: 0; background: none; border: 0; color: var(--cover-soft); font-family: var(--font-type); font-size: 0.9375rem; cursor: pointer; } .ds-theme-toggle:hover { color: var(--cover-ink); text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 0.06em; } .ds-theme-toggle:focus-visible { outline: 2px solid var(--cover-ink); outline-offset: 3px; }"
+    },
+    {
+      "name": "Cover name and report line",
+      "kind": "custom",
+      "refersTo": "cover",
+      "description": "The home page cover: the name one word per line, the tagline, and the typed report line in the corner.",
+      "html": "<section class=\"ds-cover\"><p class=\"ds-report\"><a href=\"#\">Bose Institute</a><span>Kolkata</span><span>PhD student</span></p><h1 class=\"ds-cover-name\"><span>Debaiudh</span><span>Das</span></h1></section>",
+      "css": ".ds-cover { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2rem; padding: 1.5rem 2rem 2rem; background: var(--cover); color: var(--cover-ink); font-family: var(--font-text); } .ds-cover-name { order: -1; margin: 0; font-size: clamp(3rem, 9vw, 6rem); font-weight: 500; line-height: 0.88; letter-spacing: -0.04em; } .ds-cover-name span { display: block; } .ds-report { align-self: start; margin: 0; font-family: var(--font-type); font-size: 0.9375rem; line-height: 1.45; text-align: right; } .ds-report > * { display: block; } .ds-report a { color: var(--cover-ink); text-decoration: underline; text-decoration-thickness: 0.07em; text-underline-offset: 0.22em; } .ds-report a:hover { text-decoration-thickness: 0.14em; } .ds-report a:focus-visible { outline: 2px solid var(--cover-ink); outline-offset: 3px; }"
+    },
+    {
+      "name": "Equation plate",
+      "kind": "card",
+      "refersTo": "plate",
+      "description": "A plate: a square panel with a full 1.5px ink border, holding the equation with an italic caption and a typewritten equation number.",
+      "html": "<div class=\"ds-plate-stock\"><figure class=\"ds-plate\"><div class=\"ds-plate-formula\"><i>S</i> = −<i>T</i>/2 ∫ d²σ √(−<i>h</i>) <i>h</i><sup>ab</sup> ∂<sub>a</sub><i>X</i>·∂<sub>b</sub><i>X</i></div><figcaption>The Polyakov action<span class=\"ds-eqno\">Eq. (1)</span></figcaption></figure></div>",
+      "css": ".ds-plate-stock { padding: 1.5rem; background: var(--cover); } .ds-plate { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 2.5rem; margin: 0; padding: 1.5rem 2rem; background: var(--plate); color: var(--plate-ink); border: 1.5px solid var(--cover-ink); font-family: var(--font-text); } .ds-plate-formula { font-size: 1.5rem; } .ds-plate figcaption { font-size: 1rem; font-style: italic; line-height: 1.45; text-align: right; } .ds-eqno { display: block; margin-top: 0.4rem; font-family: var(--font-type); font-size: 0.875rem; font-style: normal; }"
+    },
+    {
+      "name": "Contents line",
+      "kind": "nav",
+      "refersTo": "cover",
+      "description": "The line along the bottom of the cover: the four things a visitor comes for, in cover ink with underlines.",
+      "html": "<nav class=\"ds-contents\"><a href=\"#\">Curriculum vitae</a><a href=\"#\">Papers</a><a href=\"#\">name@example.org</a><a href=\"#\">arXiv</a></nav>",
+      "css": ".ds-contents { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 2.5rem; padding: 1.1rem 2rem 2rem; background: var(--cover); border-top: 1.5px solid var(--cover-ink); font-family: var(--font-text); font-size: 1.3125rem; } .ds-contents a { color: var(--cover-ink); text-decoration: underline; text-decoration-thickness: 0.07em; text-underline-offset: 0.22em; } .ds-contents a:hover { text-decoration-thickness: 0.14em; } .ds-contents a:focus-visible { outline: 2px solid var(--cover-ink); outline-offset: 3px; }"
+    },
+    {
+      "name": "Entry row",
+      "kind": "custom",
+      "refersTo": "entry-title-link",
+      "description": "A paper, post, note or CV line: typewritten date in the margin, title and details in the text column. The owner's name carries a violet underline.",
+      "html": "<div class=\"ds-entry\"><p class=\"ds-entry-side\">2018</p><div><h3 class=\"ds-entry-title\"><a href=\"#\">Title of the paper or post</a></h3><p><span class=\"ds-me\">D. Das</span>, A. Coauthor</p><p class=\"ds-entry-links\"><a href=\"#\">arXiv:1806.10221 [quant-ph]</a><a href=\"#\">Journal</a></p></div></div>",
+      "css": ".ds-entry { display: grid; grid-template-columns: 10.5rem minmax(0, 38rem); column-gap: 3rem; padding: 1.5rem 2rem; background: var(--paper); color: var(--ink-soft); font-family: var(--font-text); font-size: 1.125rem; line-height: 1.6; } .ds-entry p { margin: 0.2rem 0 0; } .ds-entry-side { margin: 0 !important; color: var(--muted); font-family: var(--font-type); font-size: 0.9375rem; line-height: 1.8; font-variant-numeric: lining-nums tabular-nums; } .ds-entry-title { margin: 0; font-size: 1.3125rem; font-weight: 400; line-height: 1.35; } .ds-entry-title a { color: var(--ink); text-decoration: none; } .ds-entry-title a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 0.06em; } .ds-me { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 0.12em; text-underline-offset: 0.2em; } .ds-entry-links { font-size: 1rem; font-variant-numeric: lining-nums; } .ds-entry-links a { color: var(--link); text-decoration: none; } .ds-entry-links a + a { margin-left: 1.1rem; } .ds-entry-links a:hover { color: var(--link-hover); text-decoration: underline; } .ds-entry a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }"
+    },
+    {
+      "name": "Inline link row",
+      "kind": "chip",
+      "refersTo": "link",
+      "description": "A plain wrapping row of text links (profiles, tag filter, footer). The current item is ink with a violet underline.",
+      "html": "<ul class=\"ds-inline-links\"><li><a href=\"#\" aria-current=\"page\">Everything</a></li><li><a href=\"#\">String theory</a></li><li><a href=\"#\">Black holes</a></li></ul>",
+      "css": ".ds-inline-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.4rem; margin: 0; padding: 1rem 2rem; list-style: none; background: var(--paper); font-family: var(--font-text); font-size: 1rem; } .ds-inline-links a { color: var(--link); text-decoration: none; text-underline-offset: 0.18em; text-decoration-thickness: 0.06em; } .ds-inline-links a:hover { color: var(--link-hover); text-decoration: underline; } .ds-inline-links a[aria-current=\"page\"] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 0.09em; } .ds-inline-links a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }"
+    },
+    {
+      "name": "Code block",
+      "kind": "custom",
+      "refersTo": "code-block",
+      "description": "Code in a post. Always dark, in both themes.",
+      "html": "<pre class=\"ds-code\"><code>def action(X, h):\n    return -T / 2 * integrate(X, h)</code></pre>",
+      "css": ".ds-code { margin: 0; padding: 1.25rem 1.5rem; overflow-x: auto; background: var(--slate); color: var(--code-ink); border: 1px solid var(--slate-edge); border-radius: 3px; font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.65; tab-size: 2; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Yellow Cover Preprint",
+    "overview": "The site is a preprint of the kind institutes mailed out before arXiv: a coloured card cover that says who wrote it and where, and plain inside pages for reading. The home page is the cover. It is a full field of yellow card with the name set very large, a typed report line in the corner giving institute, city and position, the portrait and the Polyakov action each in a bordered plate, and a contents line along the bottom edge. Every other page is an inside page: white paper, black serif type, a narrow margin column for dates. A band of the same yellow stock runs across the top of every page, so an inside page still belongs to the same booklet.\n\nColour is deliberately scarce. There is the yellow of the cover, black ink, and one second ink, a stamp violet, used only for links and for marks. Everything is flat, as printed card and paper are: no shadows, no gradients, no rounded panels.\n\nThe dark theme is the same booklet at night. The cover turns near-black with yellow ink, the plates become the yellow card, and the inside pages are a warm near-black with cream text.",
+    "keyCharacteristics": [
+      "One coloured surface (the cover and the band), everything else paper.",
+      "One serif family for all text; a typewriter face for a small, fixed set of labels.",
+      "Dates, years and side-heads sit in a margin column beside the text.",
+      "Rules are single ink lines. Panels (\"plates\") have a full ink border and square corners.",
+      "Flat throughout. The only motion is a short fade on the menu underline."
+    ],
+    "rules": [
+      {
+        "name": "The Cover Stock Rule",
+        "body": "Yellow is the cover and the band, nothing else. On an inside page yellow never fills a panel, a button or a highlight (text selection is the single exception).",
+        "section": "colors"
+      },
+      {
+        "name": "The Second Ink Rule",
+        "body": "Stamp violet is for links and marks only: something you can click, or a mark that says \"you are here\" or \"this is me\". It is never used for headings, body text or decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Cover Ink Rule",
+        "body": "On the cover and the band, links are the cover's own ink with an underline, not violet. The only violet on cover stock is the underline under the current page in the menu.",
+        "section": "colors"
+      },
+      {
+        "name": "The Typewriter Rule",
+        "body": "Courier Prime is used only where a typewriter would have been: the report line on the cover, dates, years and periods in the margin, the equation number, and the theme switch. Never for headings, menus or running text.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Emphasis comes from size, weight (400, 500, 600) and italic within STIX Two. A second text or display face is not added.",
+        "section": "typography"
+      },
+      {
+        "name": "The Margin Rule",
+        "body": "A date, year or period goes in the margin column in the typewriter face, not inline in the text. In a list of papers the year is printed once, beside the first paper of that year.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Print Rule",
+        "body": "Nothing floats. If two things need separating, use space first, then a single ink rule.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep yellow to the cover and the band. A new inside page is white paper with the band above it.",
+      "Do put dates, years and periods in the margin column in Courier Prime, and keep running text within the 38rem column.",
+      "Do build a new page from the existing pieces: page title, then rows of margin plus text, then entry lists.",
+      "Do use a plate (1.5px ink border, square corners) when a picture or an equation needs a frame, and a single 1.5px ink rule when a section needs closing.",
+      "Do change colours and sizes only through the tokens at the top of `src/styles/global.css`, and give every new colour a value in both themes.",
+      "Do check both themes after any change. Yellow is a background by day and an ink by night, so a colour that works in one can fail in the other."
+    ],
+    "donts": [
+      "Don't use stamp violet for anything that is not a link or a mark.",
+      "Don't add shadows, gradients, or rounded panels. The only rounded corners are the 2px and 3px on code.",
+      "Don't set headings, menus or body text in Courier Prime, and don't add a further typeface.",
+      "Don't put violet links on the cover stock. Links there are cover ink with an underline.",
+      "Don't return to the academic-template look this design replaced: a menu bar over a round portrait with blue links on white.",
+      "Don't add a plate just for decoration. So far a plate holds either the portrait or an equation."
+    ]
+  }
+}
