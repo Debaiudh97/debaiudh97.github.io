@@ -308,13 +308,18 @@ const hasPhoto = Boolean(site.photo) && existsSync(`public${site.photo}`);
       }
 
       .cover-grid {
-        animation: hold-back linear both;
+        /* Longhands only, so the minifier cannot fold the timeline into the shorthand. */
+        animation-name: hold-back;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
         animation-timeline: --cover;
         animation-range: exit-crossing 0% exit-crossing 100%;
       }
 
       .plate {
-        animation: hold-back-less linear both;
+        animation-name: hold-back-less;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
         animation-timeline: --cover;
         animation-range: exit-crossing 0% exit-crossing 100%;
       }
