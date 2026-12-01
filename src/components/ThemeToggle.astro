@@ -1,25 +1,12 @@
 ---
-// Light / dark switch. The choice is remembered on this device.
+// Light / dark switch, written as a word naming the theme you would switch to.
+// The choice is remembered on this device.
 ---
 
-<button class="theme-toggle" type="button" aria-label="Switch between light and dark theme" title="Switch theme">
-  <svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-    <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
-    <path
-      d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.6"
-      stroke-linecap="round"></path>
-  </svg>
-  <svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-    <path
-      d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.6"
-      stroke-linejoin="round"></path>
-  </svg>
+<button class="theme-toggle" type="button">
+  <span class="to-dark">Dark</span>
+  <span class="to-light">Light</span>
+  <span class="visually-hidden"> theme</span>
 </button>
 
 <script>
@@ -38,33 +25,32 @@
 
 <style>
   .theme-toggle {
-    display: grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    flex: none;
     padding: 0;
-    background: var(--canvas);
-    border: 1px solid var(--hairline);
-    border-radius: 50%;
-    color: var(--ink);
+    background: none;
+    border: 0;
+    color: var(--muted);
+    font: inherit;
+    font-size: var(--step-0);
+    font-style: italic;
     cursor: pointer;
-    transition: background-color 0.15s;
   }
 
   .theme-toggle:hover {
-    background: var(--surface-card);
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 0.06em;
   }
 
-  .moon {
+  .to-light {
     display: none;
   }
 
-  :global([data-theme='dark']) .sun {
+  :global([data-theme='dark']) .to-dark {
     display: none;
   }
 
-  :global([data-theme='dark']) .moon {
-    display: block;
+  :global([data-theme='dark']) .to-light {
+    display: inline;
   }
 </style>

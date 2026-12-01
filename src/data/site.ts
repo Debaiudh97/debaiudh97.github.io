@@ -22,6 +22,13 @@ export const site = {
     'TODO: a second paragraph on what you are currently thinking about.',
   ],
 
+  // The equation chalked on the blackboard at the top of the home page, in LaTeX.
+  // TODO: swap in the equation your own work starts from, and say what it is in the caption.
+  equation: {
+    tex: String.raw`S = -\frac{1}{4\pi\alpha'} \int d^2\sigma \, \sqrt{-h}\; h^{ab}\, \partial_a X^\mu \, \partial_b X_\mu`,
+    caption: 'The Polyakov action: a string sweeping out a surface in spacetime.',
+  },
+
   // Put a portrait at public/images/portrait.jpg and set this to '/images/portrait.jpg'.
   photo: '',
 
@@ -46,8 +53,8 @@ export const site = {
 
   nav: [
     { label: 'Research', href: '/research/' },
-    { label: 'Blog', href: '/blog/' },
-    { label: 'Notes & Talks', href: '/notes/' },
+    { label: 'Writing', href: '/blog/' },
+    { label: 'Notes and talks', href: '/notes/' },
     { label: 'CV', href: '/cv/' },
   ],
 };

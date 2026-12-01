@@ -12,23 +12,40 @@ const tags = countTags(posts);
 
 {
   tags.length > 0 && (
-    <nav class="tabs" aria-label="Filter posts by tag">
-      <a class="tab" href="/blog/" aria-current={current ? undefined : 'page'}>
-        All
-      </a>
-      {tags.map(({ tag, slug, count }) => (
-        <a class="tab" href={`/blog/tags/${slug}/`} aria-current={current === slug ? 'page' : undefined}>
-          {tag} <span class="count">{count}</span>
-        </a>
-      ))}
+    <nav class="row tag-filter" aria-label="Filter posts by topic">
+      <p class="side">Topics</p>
+      <ul class="main inline-links">
+        <li>
+          <a href="/blog/" aria-current={current ? undefined : 'page'}>
+            Everything
+          </a>
+        </li>
+        {tags.map(({ tag, slug, count }) => (
+          <li>
+            <a href={`/blog/tags/${slug}/`} aria-current={current === slug ? 'page' : undefined}>
+              {tag}
+            </a>
+            <span class="count"> ({count})</span>
+          </li>
+        ))}
+      </ul>
     </nav>
   )
 }
 
 <style>
+  .tag-filter {
+    align-items: baseline;
+    margin-bottom: 3rem;
+  }
+
+  .side {
+    margin: 0;
+    font-style: italic;
+  }
+
   .count {
-    margin-left: 2px;
-    color: var(--muted-soft);
-    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    font-variant-numeric: lining-nums;
   }
 </style>

@@ -4,93 +4,46 @@ import { site, profileLinks } from '../data/site';
 const year = new Date().getFullYear();
 ---
 
-<footer class="footer">
-  <div class="container inner">
-    <div>
-      <p class="name">{site.name}</p>
-      {site.affiliation && !site.affiliation.startsWith('TODO') && <p class="where">{site.affiliation}</p>}
+<footer class="page colophon">
+  <div class="row">
+    <p class="side numeric">© {year}</p>
+    <div class="main">
+      <ul class="inline-links">
+        {
+          profileLinks.map((link) => (
+            <li>
+              <a href={link.href} rel="me noopener">
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+        {
+          site.email && (
+            <li>
+              <a href={`mailto:${site.email}`}>Email</a>
+            </li>
+          )
+        }
+        <li><a href="/rss.xml">RSS feed</a></li>
+      </ul>
     </div>
-    <ul>
-      {
-        profileLinks.map((link) => (
-          <li>
-            <a href={link.href} rel="me noopener">
-              {link.label}
-            </a>
-          </li>
-        ))
-      }
-      {
-        site.email && (
-          <li>
-            <a href={`mailto:${site.email}`}>Email</a>
-          </li>
-        )
-      }
-      <li><a href="/rss.xml">RSS</a></li>
-    </ul>
-  </div>
-  <div class="container">
-    <p class="fine">© {year} {site.name}</p>
   </div>
 </footer>
 
 <style>
-  .footer {
-    margin-top: var(--space-section);
-    padding-block: 64px var(--space-xl);
-    background: var(--surface-dark);
-    border-top: 1px solid var(--footer-border);
-    color: var(--on-dark-soft);
-    font-size: 14px;
+  .colophon {
+    margin-top: 6rem;
+    padding-bottom: 3rem;
   }
 
-  .inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--space-lg) var(--space-xxl);
+  .row {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+    align-items: baseline;
   }
 
-  .name {
+  .side {
     margin: 0;
-    color: var(--on-dark);
-    font-family: var(--font-display);
-    font-size: 1.75rem;
-    font-weight: 500;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-  }
-
-  .where {
-    margin: var(--space-xxs) 0 0;
-  }
-
-  ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-xs) var(--space-lg);
-    margin: 0;
-    padding: 6px 0 0;
-    list-style: none;
-  }
-
-  a {
-    color: var(--on-dark-soft);
-    font-weight: 500;
-  }
-
-  a:hover {
-    color: var(--on-dark);
-    text-decoration: none;
-  }
-
-  .fine {
-    margin: var(--space-xxl) 0 0;
-    padding-top: var(--space-lg);
-    border-top: 1px solid #2c2a26;
-    color: #85827b;
-    font-size: 13px;
   }
 </style>

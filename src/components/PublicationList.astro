@@ -6,45 +6,71 @@ interface Props {
 }
 
 const { papers } = Astro.props;
+
+// The year is printed in the margin once, beside the first paper of that year.
+const showYear = papers.map((p, i) => i === 0 || p.year !== papers[i - 1].year);
 ---
 
-<ul class="entry-list">
+<ul class="entries">
   {
-    papers.map((p) => (
-      <li class="entry">
-        <h3 class="entry-title" set:html={p.titleHtml} />
-        <p class="entry-meta authors">
-          {p.authors.map((a, i) => (
-            <>
-              {isMe(a) ? <strong>{a}</strong> : a}
-              {i < p.authors.length - 1 ? ', ' : ''}
-            </>
-          ))}
-          {p.collaboration && <span> ({p.collaboration} Collaboration)</span>}
-        </p>
-        {(p.venue || p.note) && (
-          <p class="entry-meta">{[p.venue, p.note].filter(Boolean).join(' · ')}</p>
-        )}
-        <p class="entry-links">
-          {p.arxiv && (
-            <a href={`https://arxiv.org/abs/${p.arxiv}`}>
-              arXiv:{p.arxiv}
-              {p.primaryClass ? ` [${p.primaryClass}]` : ''}
-            </a>
+    papers.map((p, i) => (
+      <li class:list={['entry', 'row', { 'new-year': showYear[i] && i > 0 }]}>
+        <p class="side numeric">{showYear[i] ? (p.year ?? 'Undated') : ''}</p>
+        <div class="main">
+          <h3 class="entry-title" set:html={p.titleHtml} />
+          <p>
+            {p.authors.map((a, j) => (
+              <>
+                {isMe(a) ? <span class="me">{a}</span> : a}
+                {j < p.authors.length - 1 ? ', ' : ''}
+              </>
+            ))}
+            {p.collaboration && <span> ({p.collaboration} Collaboration)</span>}
+          </p>
+          {(p.venue || p.note) && (
+            <p class="fine">
+              {p.venue && <cite>{p.venue}</cite>}
+              {p.venue && p.note ? ', ' : ''}
+              {p.note}
+            </p>
           )}
-          {p.doi && <a href={`https://doi.org/${p.doi}`}>Journal</a>}
-          {p.arxiv && <a href={`https://inspirehep.net/literature?q=${encodeURIComponent(`arxiv:${p.arxiv}`)}`}>INSPIRE</a>}
-          {p.arxiv && <a href={`https://arxiv.org/pdf/${p.arxiv}`}>PDF</a>}
-          {!p.arxiv && !p.doi && p.url && <a href={p.url}>Link</a>}
-        </p>
+          <p class="links">
+            {p.arxiv && (
+              <a href={`https://arxiv.org/abs/${p.arxiv}`}>
+                arXiv:{p.arxiv}
+                {p.primaryClass ? ` [${p.primaryClass}]` : ''}
+              </a>
+            )}
+            {p.doi && <a href={`https://doi.org/${p.doi}`}>Journal</a>}
+            {p.arxiv && (
+              <a href={`https://inspirehep.net/literature?q=${encodeURIComponent(`arxiv:${p.arxiv}`)}`}>INSPIRE</a>
+            )}
+            {!p.arxiv && !p.doi && p.url && <a href={p.url}>Link</a>}
+          </p>
+        </div>
       </li>
     ))
   }
 </ul>
 
 <style>
-  .authors strong {
+  .side {
+    margin: 0;
+  }
+
+  /* The owner's name in an author list is underlined, the way one marks a speaker. */
+  .me {
     color: var(--ink);
-    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 0.05em;
+    text-underline-offset: 0.2em;
+  }
+
+  .new-year {
+    margin-top: 2.75rem;
+  }
+
+  cite {
+    font-style: italic;
   }
 </style>

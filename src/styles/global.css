@@ -1,79 +1,59 @@
-/* Design tokens follow DESIGN.md at the project root. Names match that file. */
+/* The design system is described in DESIGN.md at the project root.
+   In short: a typeset page (white paper, blue-black ink, one serif family),
+   a margin column for dates and section names, and one blackboard. */
 
 :root {
   /* colour */
-  --primary: #cc785c;
-  --primary-active: #a9583e;
-  --link: #a9583e; /* darker coral so inline links stay readable on cream */
-  --ink: #141413;
-  --body: #3d3d3a;
-  --body-strong: #252523;
-  --muted: #6c6a64;
-  --muted-soft: #8e8b82;
-  --hairline: #e6dfd8;
-  --hairline-soft: #ebe6df;
-  --canvas: #faf9f5;
-  --surface-soft: #f5f0e8;
-  --surface-card: #efe9de;
-  --surface-cream-strong: #e8e0d2;
-  --surface-dark: #181715;
-  --surface-dark-elevated: #252320;
-  --surface-dark-soft: #1f1e1b;
-  --on-primary: #ffffff;
-  --on-dark: #faf9f5;
-  --on-dark-soft: #a09d96;
-  --code-bg: #181715;
-  --code-border: transparent;
-  --footer-border: transparent;
+  --paper: #ffffff;
+  --ink: #141b2b; /* blue-black, like fountain-pen ink */
+  --ink-soft: #3a4252;
+  --muted: #5d6573;
+  --rule: #d6d9de;
+  --wash: #f1f3f5; /* inline code, quiet fills */
+  --link: #1f3fa6; /* the dark blue of links in a typeset paper */
+  --link-hover: #142a73;
+  --slate: #22302c; /* the blackboard */
+  --slate-edge: #22302c;
+  --chalk: #eef0e8;
+  --chalk-soft: #b4bdb5;
+  --chalk-yellow: #f2d16b;
 
-  /* type */
-  --font-display: 'Cormorant Garamond', 'Tiempos Headline', Garamond, 'Times New Roman', serif;
-  --font-body: 'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* type: one family for everything except code */
+  --font-text: 'STIX Two Text Variable', 'STIX Two Text', 'Times New Roman', Times, serif;
   --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* spacing (4px base) */
-  --space-xxs: 4px;
-  --space-xs: 8px;
-  --space-sm: 12px;
-  --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 32px;
-  --space-xxl: 48px;
-  --space-section: 96px;
+  /* a classical scale, in rem (root is 16px, body text is 18px) */
+  --step--1: 0.875rem; /* 14 */
+  --step-0: 1rem; /* 16: marginalia, captions */
+  --step-1: 1.125rem; /* 18: body */
+  --step-2: 1.3125rem; /* 21 */
+  --step-3: 1.5rem; /* 24 */
+  --step-4: 2.25rem; /* 36 */
+  --step-5: 3rem; /* 48 */
+  --step-6: 4.5rem; /* 72 */
 
-  /* shape */
-  --rounded-xs: 4px;
-  --rounded-sm: 6px;
-  --rounded-md: 8px;
-  --rounded-lg: 12px;
-  --rounded-xl: 16px;
-  --rounded-pill: 9999px;
-
-  /* layout */
-  --page-width: 1080px;
-  --prose-width: 42rem;
-  --gutter: 24px;
+  /* layout: margin column + text column, left-aligned */
+  --margin-col: 10.5rem;
+  --col-gap: 3rem;
+  --measure: 38rem; /* about 72 characters of body text */
+  --page: 70rem;
+  --gutter: 2rem;
 
   color-scheme: light;
 }
 
-/* Dark theme, derived from the dark-surface tokens in DESIGN.md. */
+/* Dark theme: the whole site becomes the blackboard. */
 :root[data-theme='dark'] {
-  --link: #d98a6f;
-  --ink: #faf9f5;
-  --body: #cfccc4;
-  --body-strong: #e9e6df;
-  --muted: #a09d96;
-  --muted-soft: #85827b;
-  --hairline: #34322d;
-  --hairline-soft: #2a2825;
-  --canvas: #181715;
-  --surface-soft: #1f1e1b;
-  --surface-card: #252320;
-  --surface-cream-strong: #302e2a;
-  --code-bg: #1f1e1b;
-  --code-border: #34322d;
-  --footer-border: #34322d;
+  --paper: #18211f;
+  --ink: #eef0e8;
+  --ink-soft: #d3d8cf;
+  --muted: #9aa49c;
+  --rule: #35423e;
+  --wash: #22302c;
+  --link: #a9c7f5; /* blue chalk */
+  --link-hover: #cfe0fb;
+  --slate: #1f2b28;
+  --slate-edge: #3b4a45;
   color-scheme: dark;
 }
 
@@ -88,8 +68,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 2rem;
 }
 
 body {
@@ -97,14 +76,15 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--canvas);
-  color: var(--body);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.55;
-  font-feature-settings: 'cv11', 'ss03';
-  -webkit-font-smoothing: antialiased;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--step-1);
+  line-height: 1.6;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  font-kerning: normal;
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 main {
@@ -116,31 +96,30 @@ h2,
 h3,
 h4 {
   margin: 0;
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 400;
   text-wrap: balance;
 }
 
 p {
-  margin: 0 0 var(--space-md);
+  margin: 0 0 1em;
+  hanging-punctuation: first;
 }
 
 a {
   color: var(--link);
   text-decoration: none;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 0.06em;
 }
 
 a:hover {
+  color: var(--link-hover);
   text-decoration: underline;
 }
 
 :focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--link);
   outline-offset: 3px;
-  border-radius: var(--rounded-xs);
 }
 
 img {
@@ -149,331 +128,203 @@ img {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--primary) 28%, transparent);
+  background: color-mix(in srgb, var(--chalk-yellow) 55%, transparent);
+  color: inherit;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  * {
-    transition: none !important;
-  }
-}
+/* ---------- the page grid ---------- */
 
-/* ---------- type scale (DESIGN.md hierarchy; serif sizes nudged up for Cormorant's small x-height) ---------- */
-
-.display-xl {
-  font-size: clamp(2.75rem, 6.2vw, 4.5rem);
-  line-height: 1.04;
-  letter-spacing: -0.025em;
-}
-
-.display-lg {
-  font-size: clamp(2.25rem, 4.6vw, 3.25rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-
-.display-md {
-  font-size: clamp(1.875rem, 3.4vw, 2.5rem);
-  line-height: 1.15;
-  letter-spacing: -0.015em;
-}
-
-.display-sm {
-  font-size: clamp(1.5rem, 2.6vw, 1.9375rem);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-}
-
-.title-md {
-  font-family: var(--font-body);
-  font-size: 18px;
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: 0;
-}
-
-.eyebrow {
-  margin: 0 0 var(--space-md);
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-}
-
-.lead {
-  color: var(--body-strong);
-  font-size: 18px;
-  line-height: 1.6;
-}
-
-.muted {
-  color: var(--muted);
-}
-
-.small {
-  font-size: 14px;
-}
-
-/* ---------- layout ---------- */
-
-.container {
+.page {
   width: 100%;
-  max-width: calc(var(--page-width) + 2 * var(--gutter));
+  max-width: calc(var(--page) + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
 
-.narrow {
-  max-width: calc(var(--prose-width) + 2 * var(--gutter));
-}
-
-.section {
-  padding-block: var(--space-section);
-}
-
-.section + .section {
-  padding-top: 0;
-}
-
-.page-head {
-  padding-block: 72px var(--space-xxl);
-}
-
-.page-head .lead {
-  max-width: 40rem;
-  margin: var(--space-lg) 0 0;
-}
-
-.section-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-md);
-  margin-bottom: var(--space-xl);
-}
-
-.section-head a {
-  font-size: 14px;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-@media (max-width: 640px) {
-  :root {
-    --space-section: 64px;
-    --gutter: 20px;
-  }
-  .page-head {
-    padding-block: 48px var(--space-xl);
-  }
-}
-
-/* ---------- buttons ---------- */
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-xs);
-  height: 40px;
-  padding: 0 20px;
-  border: 1px solid transparent;
-  border-radius: var(--rounded-md);
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1;
-  cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s;
-}
-
-.button:hover {
-  text-decoration: none;
-}
-
-.button-primary {
-  background: var(--primary);
-  color: var(--on-primary);
-}
-
-.button-primary:hover {
-  background: var(--primary-active);
-}
-
-.button-secondary {
-  background: var(--canvas);
-  border-color: var(--hairline);
-  color: var(--ink);
-}
-
-.button-secondary:hover {
-  background: var(--surface-soft);
-  border-color: var(--surface-cream-strong);
-}
-
-.button-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
-}
-
-/* ---------- cards, badges, tabs ---------- */
-
-.card {
-  padding: var(--space-xl);
-  background: var(--surface-card);
-  border-radius: var(--rounded-lg);
-}
-
-.card-grid {
+/* A row has a margin column (.side) and a text column (.main). */
+.row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: var(--space-lg);
+  grid-template-columns: var(--margin-col) minmax(0, var(--measure));
+  column-gap: var(--col-gap);
 }
 
-.card h3 {
-  margin-bottom: var(--space-xs);
+.row > .side {
+  grid-column: 1;
 }
 
-.card p:last-child {
-  margin-bottom: 0;
+.row > .main {
+  grid-column: 2;
 }
 
-.badge {
-  display: inline-block;
-  padding: 4px 12px;
-  background: var(--surface-card);
-  border-radius: var(--rounded-pill);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.4;
-  white-space: nowrap;
-}
-
-a.badge:hover {
-  background: var(--surface-cream-strong);
-  text-decoration: none;
-}
-
-.badge-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs);
-}
-
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xxs);
-  margin-bottom: var(--space-xl);
-}
-
-.tab {
-  padding: 8px 14px;
-  border-radius: var(--rounded-md);
+/* Marginalia: dates, years, section names. Smaller, italic for names, tabular for numbers. */
+.side {
   color: var(--muted);
-  font-size: 14px;
-  font-weight: 500;
+  font-size: var(--step-0);
+  line-height: 1.8; /* shares a baseline with the 18px/1.6 text beside it */
 }
 
-.tab:hover {
+.side.numeric {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* A section name set in the margin, as side-heads are in lecture notes. */
+.sidehead {
   color: var(--ink);
-  text-decoration: none;
+  font-size: var(--step-1);
+  font-style: italic;
+  line-height: 1.6;
 }
 
-.tab[aria-current='page'] {
-  background: var(--surface-card);
-  color: var(--ink);
+.block {
+  margin-top: 5rem;
 }
 
-/* ---------- entry lists (posts, papers, notes) ---------- */
+.block-tight {
+  margin-top: 3rem;
+}
 
-.entry-list {
+.page-title {
+  padding-top: 4.5rem;
+  margin-bottom: 3rem;
+}
+
+.page-title h1 {
+  font-size: var(--step-5);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.page-title .intro {
+  margin: 1.25rem 0 0;
+  color: var(--ink-soft);
+  font-size: var(--step-2);
+  line-height: 1.5;
+}
+
+@media (max-width: 800px) {
+  :root {
+    --gutter: 1.25rem;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .row > .side,
+  .row > .main {
+    grid-column: 1;
+  }
+
+  .sidehead {
+    margin-bottom: 0.75rem;
+    font-size: var(--step-3);
+    line-height: 1.3;
+  }
+
+  .block {
+    margin-top: 3.5rem;
+  }
+
+  .page-title {
+    padding-top: 3rem;
+    margin-bottom: 2rem;
+  }
+
+  .page-title h1 {
+    font-size: var(--step-4);
+  }
+}
+
+/* ---------- lists of things (posts, papers, notes, CV lines) ---------- */
+
+.entries {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.entry {
-  padding-block: var(--space-lg);
-  border-top: 1px solid var(--hairline);
-}
-
-.entry:last-child {
-  border-bottom: 1px solid var(--hairline);
+.entry + .entry {
+  margin-top: 1.75rem;
 }
 
 .entry-title {
-  margin: 0 0 var(--space-xxs);
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
+  font-size: var(--step-2);
+  line-height: 1.35;
 }
 
 .entry-title a {
-  color: inherit;
+  color: var(--ink);
 }
 
 .entry-title a:hover {
   color: var(--link);
-  text-decoration: none;
 }
 
-.entry-meta {
-  margin: 0;
+.entry p {
+  margin: 0.2rem 0 0;
+  color: var(--ink-soft);
+}
+
+.entry .fine {
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--step-0);
+  line-height: 1.6;
 }
 
-.entry-desc {
-  margin: var(--space-xs) 0 0;
-  max-width: 44rem;
+.entry .links {
+  font-size: var(--step-0);
+  font-variant-numeric: lining-nums;
 }
 
-.entry-links {
+.entry .links a + a {
+  margin-left: 1.1rem;
+}
+
+@media (max-width: 800px) {
+  .entry .side {
+    line-height: 1.5;
+  }
+}
+
+/* A plain row of text links (tag filter, profile links). */
+.inline-links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-xxs) var(--space-md);
-  margin: var(--space-xs) 0 0;
-  font-size: 14px;
-  font-weight: 500;
+  gap: 0.25rem 1.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--step-0);
 }
 
-.year-heading {
-  margin: var(--space-xxl) 0 var(--space-md);
-  color: var(--muted);
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
+.inline-links [aria-current='page'] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 0.09em;
 }
 
-.year-heading:first-child {
-  margin-top: 0;
+.more {
+  margin: 1.75rem 0 0;
+  font-size: var(--step-0);
+}
+
+/* ---------- the blackboard ---------- */
+
+.board {
+  background: var(--slate);
+  border: 1px solid var(--slate-edge);
+  border-radius: 3px;
+  color: var(--chalk);
 }
 
 /* ---------- long-form prose (blog posts) ---------- */
 
 .prose {
-  color: var(--body);
-  font-size: 17px;
-  line-height: 1.7;
   overflow-wrap: break-word;
 }
 
 .prose > * + * {
-  margin-top: 1.25em;
+  margin-top: 1.1em;
 }
 
 .prose p {
@@ -481,109 +332,98 @@ a.badge:hover {
 }
 
 .prose h2 {
-  margin-top: 2.2em;
-  font-size: 2rem;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  margin-top: 2.4em;
+  font-size: var(--step-3);
+  line-height: 1.3;
 }
 
 .prose h3 {
-  margin-top: 1.8em;
-  font-size: 1.5rem;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  margin-top: 2em;
+  font-size: var(--step-2);
+  font-style: italic;
+  line-height: 1.35;
 }
 
 .prose h4 {
-  margin-top: 1.6em;
-  font-family: var(--font-body);
-  font-size: 17px;
+  margin-top: 1.8em;
+  font-size: var(--step-1);
   font-weight: 600;
 }
 
 .prose h2 + *,
 .prose h3 + *,
 .prose h4 + * {
-  margin-top: 0.6em;
+  margin-top: 0.5em;
 }
 
 .prose a {
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--link) 40%, transparent);
+  text-decoration-color: color-mix(in srgb, var(--link) 35%, transparent);
 }
 
 .prose a:hover {
-  text-decoration-color: var(--link);
+  text-decoration-color: currentColor;
 }
 
 .prose strong {
-  color: var(--body-strong);
   font-weight: 600;
 }
 
 .prose ul,
 .prose ol {
-  padding-left: 1.4em;
+  padding-left: 1.3em;
 }
 
 .prose li + li {
-  margin-top: 0.4em;
+  margin-top: 0.3em;
 }
 
 .prose li::marker {
-  color: var(--muted-soft);
+  color: var(--muted);
 }
 
 .prose blockquote {
   margin-inline: 0;
-  padding: 2px 0 2px var(--space-lg);
-  border-left: 2px solid var(--primary);
-  color: var(--body-strong);
-  font-family: var(--font-display);
-  font-size: 1.375rem;
+  padding-left: 1.5em;
+  color: var(--ink-soft);
   font-style: italic;
-  line-height: 1.45;
 }
 
 .prose hr {
-  margin-block: 2.5em;
+  width: 6rem;
+  margin: 2.5em 0;
   border: 0;
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid var(--rule);
 }
 
 .prose img {
   display: block;
-  margin-inline: auto;
-  border-radius: var(--rounded-lg);
 }
 
 .prose figcaption {
-  margin-top: var(--space-xs);
+  margin-top: 0.5rem;
   color: var(--muted);
-  font-size: 14px;
-  text-align: center;
+  font-size: var(--step-0);
 }
 
-/* inline code */
 .prose :not(pre) > code {
-  padding: 2px 6px;
-  background: var(--surface-card);
-  border-radius: var(--rounded-xs);
-  color: var(--body-strong);
+  padding: 0.1em 0.35em;
+  background: var(--wash);
+  border-radius: 2px;
   font-family: var(--font-mono);
-  font-size: 0.86em;
+  font-size: 0.8em;
 }
 
-/* code blocks: the dark "code window" card */
+/* Code blocks are written on the board. */
 .prose pre {
-  padding: var(--space-lg);
+  padding: 1.25rem 1.5rem;
   overflow-x: auto;
-  background: var(--code-bg) !important;
-  border: 1px solid var(--code-border);
-  border-radius: var(--rounded-lg);
+  background: var(--slate) !important;
+  border: 1px solid var(--slate-edge);
+  border-radius: 3px;
   font-family: var(--font-mono);
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: var(--step--1);
+  line-height: 1.65;
   tab-size: 2;
 }
 
@@ -591,77 +431,86 @@ a.badge:hover {
   font-family: inherit;
 }
 
-/* tables scroll sideways on narrow screens */
+/* Tables are set as in a paper: a rule above, below, and under the head. */
 .prose table {
   display: block;
   width: max-content;
   max-width: 100%;
   overflow-x: auto;
   border-collapse: collapse;
-  font-size: 15px;
-  font-variant-numeric: tabular-nums;
+  border-block: 1.5px solid var(--ink);
+  font-size: var(--step-0);
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .prose th,
 .prose td {
-  padding: 10px 16px 10px 0;
-  border-bottom: 1px solid var(--hairline);
+  padding: 0.45rem 2rem 0.45rem 0;
   text-align: left;
   vertical-align: top;
 }
 
 .prose th {
-  color: var(--ink);
-  font-weight: 500;
+  border-bottom: 1px solid var(--ink);
+  font-weight: 400;
+  font-style: italic;
 }
 
-/* footnotes */
 .prose .footnotes {
-  margin-top: 3em;
-  padding-top: 1.5em;
-  border-top: 1px solid var(--hairline);
-  color: var(--muted);
-  font-size: 15px;
+  margin-top: 3.5em;
+  padding-top: 1em;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-soft);
+  font-size: var(--step-0);
+}
+
+.prose .footnotes::before {
+  content: '';
 }
 
 .prose .footnotes h2 {
-  margin: 0 0 0.6em;
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--muted);
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.prose sup {
+  line-height: 0;
 }
 
 .prose sup a {
-  padding: 0 2px;
+  padding: 0 0.15em;
   text-decoration: none;
-  font-weight: 500;
+  font-variant-numeric: lining-nums;
 }
 
 /* ---------- math (KaTeX) ---------- */
 
 .katex {
-  font-size: 1.06em;
-}
-
-/* Math inside serif headings: KaTeX's face is larger on the body than Cormorant. */
-.entry-title .katex,
-h1 .katex,
-h2 .katex,
-h3 .katex {
-  font-size: 0.88em;
+  font-size: 1.04em;
 }
 
 /* Long display equations scroll sideways instead of breaking the page. */
 .katex-display {
-  margin-block: 1.4em;
-  padding-block: 4px;
+  margin-block: 1.5em;
+  padding-block: 0.25em;
   overflow-x: auto;
   overflow-y: hidden;
 }
 
 .katex-display > .katex {
+  white-space: nowrap;
+}
+
+/* ---------- small utilities ---------- */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
 }

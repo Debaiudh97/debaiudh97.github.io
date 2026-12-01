@@ -1,7 +1,6 @@
 ---
-import '@fontsource/cormorant-garamond/500.css';
-import '@fontsource/cormorant-garamond/500-italic.css';
-import '@fontsource-variable/inter';
+import '@fontsource-variable/stix-two-text';
+import '@fontsource-variable/stix-two-text/wght-italic.css';
 import '@fontsource-variable/jetbrains-mono';
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
@@ -41,8 +40,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:site_name" content={site.name} />
     <meta name="twitter:card" content="summary" />
 
-    <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#181715" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#18211f" media="(prefers-color-scheme: dark)" />
 
     <!-- Set the theme before the page paints, so there is no flash. -->
     <script is:inline>
@@ -74,10 +73,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     z-index: 20;
     padding: 8px 14px;
     background: var(--ink);
-    border-radius: var(--rounded-md);
-    color: var(--canvas);
-    font-size: 14px;
-    font-weight: 500;
+    color: var(--paper);
+    font-size: var(--step-0);
   }
 
   .skip-link:focus {

@@ -19,7 +19,7 @@ Then open http://localhost:4321. The page reloads as you edit.
 
 | To change…                         | Edit…                                         |
 | ---------------------------------- | --------------------------------------------- |
-| Name, bio, links, interests        | `src/data/site.ts`                            |
+| Name, bio, links, interests, home-page equation | `src/data/site.ts`               |
 | CV entries                         | `src/data/cv.ts`                              |
 | Publications                       | `src/data/publications.bib`                   |
 | Blog posts                         | `src/content/blog/` (one file per post)       |
@@ -87,8 +87,11 @@ pnpm build
 pnpm preview
 ```
 
-## Design reference
+## Design
 
-`DESIGN.md` is the design reference this site was built from (palette, type scale, spacing).
-The `_reference/` folder holds the collection it came from; it is not part of the site
-and is ignored by git.
+`DESIGN.md` describes the design: the palette, the typeface, the margin-and-text layout and
+the rules that keep new pages consistent. The equation on the home page blackboard is set in
+`src/data/site.ts`.
+
+The `_reference/` folder holds a collection of other design files; it is not part of the
+site and is ignored by git.

@@ -1,44 +1,56 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import FormattedDate from '../components/FormattedDate.astro';
 
 const items = (await getCollection('notes')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const sections = [
   { id: 'notes', title: 'Lecture notes', items: items.filter((i) => i.data.kind === 'notes') },
   { id: 'talks', title: 'Talks', items: items.filter((i) => i.data.kind === 'talk') },
 ].filter((s) => s.items.length > 0);
+
+const monthYear = (date: Date) => date.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 ---
 
-<BaseLayout title="Notes & Talks" description="Lecture notes, slides and talks.">
-  <header class="container page-head">
-    <p class="eyebrow">Notes & Talks</p>
-    <h1 class="display-lg">Notes and talks</h1>
-    <p class="lead">Lecture notes I have written up, and slides from talks.</p>
+<BaseLayout title="Notes and talks" description="Lecture notes, slides and talks.">
+  <header class="page row page-title">
+    <div class="main">
+      <h1>Notes and talks</h1>
+      <p class="intro">Lecture notes I have written up, and slides from talks I have given.</p>
+    </div>
   </header>
 
-  {sections.length === 0 && <p class="container muted">Nothing here yet.</p>}
+  {
+    sections.length === 0 && (
+      <div class="page row">
+        <p class="main">Nothing has been added yet.</p>
+      </div>
+    )
+  }
 
   {
     sections.map((section) => (
-      <section class="container group" id={section.id}>
-        <h2 class="display-sm">{section.title}</h2>
-        <ul class="entry-list">
+      <section class="page group" id={section.id}>
+        <div class="row">
+          <h2 class="main">{section.title}</h2>
+        </div>
+        <ul class="entries">
           {section.items.map((item) => (
-            <li class="entry">
-              <h3 class="entry-title">{item.data.title}</h3>
-              <p class="entry-meta">
-                {item.data.venue && <span>{item.data.venue} · </span>}
-                <FormattedDate date={item.data.date} format="short" />
+            <li class="entry row">
+              <p class="side numeric">
+                <time datetime={item.data.date.toISOString().slice(0, 10)}>{monthYear(item.data.date)}</time>
               </p>
-              {item.data.description && <p class="entry-desc">{item.data.description}</p>}
-              {(item.data.pdf || item.data.slides || item.data.video) && (
-                <p class="entry-links">
-                  {item.data.pdf && <a href={item.data.pdf}>PDF</a>}
-                  {item.data.slides && <a href={item.data.slides}>Slides</a>}
-                  {item.data.video && <a href={item.data.video}>Video</a>}
-                </p>
-              )}
+              <div class="main">
+                <h3 class="entry-title">{item.data.title}</h3>
+                {item.data.venue && <p class="fine venue">{item.data.venue}</p>}
+                {item.data.description && <p>{item.data.description}</p>}
+                {(item.data.pdf || item.data.slides || item.data.video) && (
+                  <p class="links">
+                    {item.data.pdf && <a href={item.data.pdf}>Read the PDF</a>}
+                    {item.data.slides && <a href={item.data.slides}>Slides</a>}
+                    {item.data.video && <a href={item.data.video}>Recording</a>}
+                  </p>
+                )}
+              </div>
             </li>
           ))}
         </ul>
@@ -49,10 +61,20 @@ const sections = [
 
 <style>
   .group + .group {
-    margin-top: var(--space-xxl);
+    margin-top: 4rem;
   }
 
-  .group h2 {
-    margin-bottom: var(--space-lg);
+  h2 {
+    margin-bottom: 1.5rem;
+    font-size: var(--step-3);
+    line-height: 1.3;
+  }
+
+  .side {
+    margin: 0;
+  }
+
+  .venue {
+    font-style: italic;
   }
 </style>

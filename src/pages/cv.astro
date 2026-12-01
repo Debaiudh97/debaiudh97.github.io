@@ -3,124 +3,93 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { site, profileLinks } from '../data/site';
 import { cv } from '../data/cv';
 
-const contact = [site.affiliation, site.location].filter(Boolean).join(' · ');
+const where = [site.role, site.affiliation, site.location].filter(Boolean).join(', ');
 ---
 
 <BaseLayout title="CV" description={`Curriculum vitae of ${site.name}.`}>
-  <header class="container page-head">
-    <p class="eyebrow">Curriculum vitae</p>
-    <h1 class="display-lg">{site.name}</h1>
-    <p class="lead">{[site.role, contact].filter(Boolean).join(' · ')}</p>
-    <div class="button-row">
-      {
-        cv.pdf && (
-          <a class="button button-primary" href={cv.pdf}>
-            Download PDF
-          </a>
-        )
-      }
-      <a class="button button-secondary" href="/research/#publications">Publications</a>
+  <header class="page row page-title">
+    <div class="main">
+      <h1>Curriculum vitae</h1>
+      <p class="intro">{site.name}{where ? `, ${where}` : ''}.</p>
+      <ul class="inline-links">
+        {
+          cv.pdf && (
+            <li>
+              <a href={cv.pdf}>Download as PDF</a>
+            </li>
+          )
+        }
+        <li><a href="/research/#publications">List of papers</a></li>
+        {
+          site.email && (
+            <li>
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+            </li>
+          )
+        }
+        {
+          profileLinks.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
-    {
-      (profileLinks.length > 0 || site.email) && (
-        <p class="entry-links">
-          {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
-          {profileLinks.map((link) => (
-            <a href={link.href}>{link.label}</a>
-          ))}
-        </p>
-      )
-    }
   </header>
 
-  <div class="container">
-    {
-      cv.sections.map((section) => (
-        <section class="cv-section">
-          <h2 class="display-sm">{section.title}</h2>
-          <dl>
-            {section.items.map((item) => (
-              <div class="row">
-                <dt>{item.period}</dt>
-                <dd>
-                  <span class="what">{item.title}</span>
-                  {item.place && <span class="where">{item.place}</span>}
-                  {item.detail && <span class="detail">{item.detail}</span>}
-                </dd>
+  {
+    cv.sections.map((section) => (
+      <section class="page group">
+        <div class="row">
+          <h2 class="main">{section.title}</h2>
+        </div>
+        <ul class="entries">
+          {section.items.map((item) => (
+            <li class="entry row">
+              <p class="side numeric">{item.period}</p>
+              <div class="main">
+                <h3 class="what">{item.title}</h3>
+                {item.place && <p>{item.place}</p>}
+                {item.detail && <p class="fine">{item.detail}</p>}
               </div>
-            ))}
-          </dl>
-        </section>
-      ))
-    }
-  </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
 </BaseLayout>
 
 <style>
-  .button-row {
-    margin-top: var(--space-xl);
+  .inline-links {
+    margin-top: 1.25rem;
   }
 
-  .entry-links {
-    margin-top: var(--space-lg);
+  .group + .group {
+    margin-top: 3.5rem;
   }
 
-  .cv-section {
-    display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
-    gap: var(--space-md) var(--space-xl);
-    padding-block: var(--space-xl);
-    border-top: 1px solid var(--hairline);
+  h2 {
+    margin-bottom: 1.25rem;
+    font-size: var(--step-3);
+    line-height: 1.3;
   }
 
-  dl {
+  .side {
     margin: 0;
-    max-width: 44rem;
-  }
-
-  .row {
-    display: grid;
-    grid-template-columns: 140px minmax(0, 1fr);
-    gap: var(--space-md);
-    padding-block: 6px;
-  }
-
-  dt {
-    color: var(--muted);
-    font-size: 14px;
-    font-variant-numeric: tabular-nums;
-    line-height: 1.75;
-  }
-
-  dd {
-    margin: 0;
-  }
-
-  dd span {
-    display: block;
   }
 
   .what {
-    color: var(--ink);
-    font-weight: 500;
+    font-size: var(--step-1);
+    line-height: 1.6;
   }
 
-  .detail {
-    color: var(--muted);
-    font-size: 14px;
+  .entry + .entry {
+    margin-top: 1rem;
   }
 
-  @media (max-width: 800px) {
-    .cv-section {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .row {
-      grid-template-columns: 1fr;
-      gap: 0;
-      padding-block: var(--space-xs);
-    }
+  .entry p {
+    margin-top: 0;
   }
 </style>

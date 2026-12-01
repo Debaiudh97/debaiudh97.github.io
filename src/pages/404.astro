@@ -3,13 +3,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Page not found">
-  <section class="container page-head">
-    <p class="eyebrow">Error 404</p>
-    <h1 class="display-lg">This page does not exist.</h1>
-    <p class="lead">The address may have changed, or the link that brought you here is out of date.</p>
-    <div class="button-row" style="margin-top: var(--space-xl)">
-      <a class="button button-primary" href="/">Go to the home page</a>
-      <a class="button button-secondary" href="/blog/">Browse the blog</a>
+  <section class="page row page-title">
+    <div class="main">
+      <h1>There is no page at this address.</h1>
+      <p class="intro">
+        It may have moved, or the link that brought you here is out of date. Start again from the
+        <a href="/">home page</a>, or look through the <a href="/blog/">writing</a> and the
+        <a href="/research/">papers</a>.
+      </p>
     </div>
   </section>
 </BaseLayout>

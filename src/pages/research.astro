@@ -2,74 +2,104 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PublicationList from '../components/PublicationList.astro';
 import { site, profileLinks } from '../data/site';
-import { publications, byYear } from '../lib/publications';
+import { publications } from '../lib/publications';
 
-const groups = byYear();
 const listings = profileLinks.filter((l) => ['arXiv', 'INSPIRE', 'Google Scholar'].includes(l.label));
+const count = publications.length;
 ---
 
 <BaseLayout title="Research" description={`Research and publications of ${site.name}.`}>
-  <header class="container page-head">
-    <p class="eyebrow">Research</p>
-    <h1 class="display-lg">What I work on</h1>
+  <header class="page row page-title">
+    <div class="main">
+      <h1>Research</h1>
+    </div>
   </header>
 
-  <section class="container">
-    <div class="statement">
-      {site.research.map((paragraph) => <p class="lead">{paragraph}</p>)}
-    </div>
-    <div class="card-grid">
-      {
-        site.interests.map((interest) => (
-          <div class="card">
-            <h3 class="title-md">{interest.title}</h3>
-            <p>{interest.text}</p>
-          </div>
-        ))
-      }
+  <section class="page row">
+    <div class="main statement">
+      {site.research.map((paragraph) => <p>{paragraph}</p>)}
     </div>
   </section>
 
-  <section class="container section" id="publications">
-    <div class="section-head">
-      <h2 class="display-md">Publications</h2>
-      <span class="muted small">{publications.length} {publications.length === 1 ? 'paper' : 'papers'}</span>
-    </div>
-    {
-      listings.length > 0 && (
-        <p class="muted small listings">
-          Also listed on{' '}
-          {listings.map((l, i) => (
-            <>
-              <a href={l.href}>{l.label}</a>
-              {i < listings.length - 1 ? ', ' : '.'}
-            </>
-          ))}
+  <section class="page block-tight">
+    <dl class="interests">
+      {
+        site.interests.map((interest) => (
+          <div class="row">
+            <dt class="side sidehead">{interest.title}</dt>
+            <dd class="main">{interest.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="page block" id="publications">
+    <div class="row heading">
+      <div class="main">
+        <h2>Papers</h2>
+        <p class="count">
+          {count} {count === 1 ? 'paper' : 'papers'}, newest first.
+          {
+            listings.length > 0 && (
+              <>
+                {' '}
+                Also listed on{' '}
+                {listings.map((l, i) => (
+                  <>
+                    <a href={l.href}>{l.label}</a>
+                    {i < listings.length - 2 ? ', ' : i === listings.length - 2 ? ' and ' : '.'}
+                  </>
+                ))}
+              </>
+            )
+          }
         </p>
-      )
-    }
-    {
-      groups.map(([year, papers]) => (
-        <>
-          <h3 class="year-heading">{year}</h3>
-          <PublicationList papers={papers} />
-        </>
-      ))
-    }
+      </div>
+    </div>
+    <PublicationList papers={publications} />
   </section>
 </BaseLayout>
 
 <style>
-  .statement {
-    max-width: 44rem;
-    margin-bottom: var(--space-xxl);
+  .statement p:first-child {
+    font-size: var(--step-2);
+    line-height: 1.5;
   }
 
-  .listings {
-    margin: calc(-1 * var(--space-md)) 0 var(--space-xl);
+  .interests {
+    margin: 0;
   }
 
-  .section {
-    padding-bottom: 0;
+  .interests .row + .row {
+    margin-top: 1.25rem;
+  }
+
+  .interests dd {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+
+  .heading {
+    margin-bottom: 2rem;
+  }
+
+  h2 {
+    font-size: var(--step-4);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .count {
+    margin: 0.5rem 0 0;
+    color: var(--muted);
+    font-size: var(--step-0);
+  }
+
+  @media (max-width: 800px) {
+    .interests dt {
+      margin-bottom: 0.15rem;
+      font-size: var(--step-2);
+    }
   }
 </style>

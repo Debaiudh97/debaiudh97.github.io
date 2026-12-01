@@ -11,21 +11,28 @@ const { posts } = Astro.props;
 
 {
   posts.length === 0 ? (
-    <p class="muted">Nothing here yet.</p>
+    <p>No posts yet.</p>
   ) : (
-    <ul class="entry-list">
+    <ul class="entries">
       {posts.map((post) => (
-        <li class="entry">
-          <h3 class="entry-title">
-            <a href={`/blog/${post.id}/`}>{post.data.title}</a>
-          </h3>
-          <p class="entry-meta">
-            <FormattedDate date={post.data.date} />
-            {post.data.tags.length > 0 && <span> · {post.data.tags.join(', ')}</span>}
+        <li class="entry row">
+          <p class="side numeric">
+            <FormattedDate date={post.data.date} format="short" />
           </p>
-          <p class="entry-desc">{post.data.description}</p>
+          <div class="main">
+            <h3 class="entry-title">
+              <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+            </h3>
+            <p>{post.data.description}</p>
+          </div>
         </li>
       ))}
     </ul>
   )
 }
+
+<style>
+  .side {
+    margin: 0;
+  }
+</style>

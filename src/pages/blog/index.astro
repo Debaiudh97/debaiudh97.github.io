@@ -7,14 +7,17 @@ import { getPosts } from '../../lib/posts';
 const posts = await getPosts();
 ---
 
-<BaseLayout title="Blog" description="Posts on physics, mathematics and things learned along the way.">
-  <header class="container page-head">
-    <p class="eyebrow">Blog</p>
-    <h1 class="display-lg">Writing</h1>
-    <p class="lead">Explanations, calculations and notes to self. <a href="/rss.xml">Subscribe by RSS</a>.</p>
+<BaseLayout title="Writing" description="Posts on physics, mathematics and things learned along the way.">
+  <header class="page row page-title">
+    <div class="main">
+      <h1>Writing</h1>
+      <p class="intro">
+        Explanations, calculations and notes to self. New posts also arrive by <a href="/rss.xml">RSS</a>.
+      </p>
+    </div>
   </header>
 
-  <section class="container">
+  <section class="page">
     <TagTabs posts={posts} />
     <PostList posts={posts} />
   </section>
