@@ -1,50 +1,45 @@
 // Everything personal lives in this one file.
-// Lines marked TODO are placeholders: replace them with your own details.
 // Any link left as an empty string is simply not shown.
+// Sections with an empty list (interests, research) are left off the pages.
+
+interface Interest {
+  title: string;
+  text: string;
+}
 
 export const site = {
-  name: 'Debaiudh Das', // TODO: check spelling / preferred form
-  role: 'TODO: your position', // e.g. "PhD student in theoretical physics"
-  affiliation: 'TODO: your institute',
-  affiliationUrl: '',
-  location: '',
-  email: '', // shown on the home page and CV only if filled in
+  name: 'Debaiudh Das',
+  role: 'PhD student in theoretical physics',
+  affiliation: 'Bose Institute',
+  affiliationUrl: 'https://www.jcbose.ac.in',
+  location: 'Kolkata, India',
+  email: 'debaiudh.das@jcbose.ac.in', // shown on the home page, CV and footer
 
   // One line, used in search results and link previews.
-  description: 'Research, notes and writing on theoretical physics.',
+  description:
+    'Personal academic website of Debaiudh Das, PhD student in theoretical physics at Bose Institute, Kolkata.',
 
-  // The large line at the top of the home page.
-  tagline: 'TODO: one sentence on what you work on.',
+  // The line under the name at the top of the home page.
+  tagline: 'PhD researcher in theoretical high-energy physics at Bose Institute, Kolkata.',
 
-  // Two or three short paragraphs for the home page. Plain text.
+  // Short paragraphs for the home page. Plain text.
   bio: [
-    'TODO: a short paragraph about who you are and where you work.',
-    'TODO: a second paragraph on what you are currently thinking about.',
+    'I am a PhD student in the Department of Physical Sciences at Bose Institute, Kolkata, working under the supervision of Dr. Pramod Shukla.',
+    'Previously, I completed my Integrated MSc in Physical Sciences at the National Institute of Science Education and Research (NISER), Bhubaneswar, followed by pre-doctoral coursework at the Indian Institute of Technology (IIT) Bhubaneswar. My broad academic interests lie in string theory, quantum gravity, and quantum field theory.',
   ],
-
-  // The equation chalked on the blackboard at the top of the home page, in LaTeX.
-  // TODO: swap in the equation your own work starts from, and say what it is in the caption.
-  equation: {
-    tex: String.raw`S = -\frac{1}{4\pi\alpha'} \int d^2\sigma \, \sqrt{-h}\; h^{ab}\, \partial_a X^\mu \, \partial_b X_\mu`,
-    caption: 'The Polyakov action: a string sweeping out a surface in spacetime.',
-  },
 
   // Put a portrait at public/images/portrait.jpg and set this to '/images/portrait.jpg'.
   photo: '',
 
-  interests: [
-    { title: 'TODO: first interest', text: 'One or two sentences describing it.' },
-    { title: 'TODO: second interest', text: 'One or two sentences describing it.' },
-    { title: 'TODO: third interest', text: 'One or two sentences describing it.' },
-  ],
+  // Optional. Each entry is { title: '...', text: '...' } and appears under "What I work on".
+  interests: [] as Interest[],
 
-  // A longer research statement for the Research page. One string per paragraph.
-  research: [
-    'TODO: a paragraph or two describing your research programme, written for a physicist outside your subfield.',
-  ],
+  // Optional. A longer research statement for the Research page, one string per paragraph.
+  research: [] as string[],
 
   links: [
-    { label: 'arXiv', href: '' },
+    { label: 'arXiv', href: 'https://arxiv.org/search/?query=Das%2C+Debaiudh&searchtype=author' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/debaiudh-das-14982ba4/' },
     { label: 'INSPIRE', href: '' },
     { label: 'Google Scholar', href: '' },
     { label: 'ORCID', href: '' },

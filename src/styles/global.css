@@ -308,15 +308,6 @@ img {
   font-size: var(--step-0);
 }
 
-/* ---------- the blackboard ---------- */
-
-.board {
-  background: var(--slate);
-  border: 1px solid var(--slate-edge);
-  border-radius: 3px;
-  color: var(--chalk);
-}
-
 /* ---------- long-form prose (blog posts) ---------- */
 
 .prose {

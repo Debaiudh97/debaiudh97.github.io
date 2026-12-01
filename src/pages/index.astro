@@ -1,5 +1,4 @@
 ---
-import katex from 'katex';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostList from '../components/PostList.astro';
 import PublicationList from '../components/PublicationList.astro';
@@ -9,12 +8,6 @@ import { publications, selectedPublications } from '../lib/publications';
 
 const posts = (await getPosts()).slice(0, 3);
 const papers = (selectedPublications.length ? selectedPublications : publications).slice(0, 3);
-
-const equation = katex.renderToString(`${site.equation.tex} \\tag{1}`, {
-  displayMode: true,
-  throwOnError: false,
-  strict: false,
-});
 ---
 
 <BaseLayout>
@@ -25,17 +18,7 @@ const equation = katex.renderToString(`${site.equation.tex} \\tag{1}`, {
     </div>
   </header>
 
-  <div class="page">
-    <figure class="blackboard">
-      <div class="board" set:html={equation} />
-      <figcaption class="row">
-        <span class="side">Eq. (1)</span>
-        <span class="main">{site.equation.caption}</span>
-      </figcaption>
-    </figure>
-  </div>
-
-  <section class="page row block about">
+  <section class="page row about">
     <p class="side">
       {site.role && <span>{site.role}</span>}
       {
@@ -72,34 +55,42 @@ const equation = katex.renderToString(`${site.equation.tex} \\tag{1}`, {
     </div>
   </section>
 
-  <section class="page block">
-    <div class="row">
-      <h2 class="main section-title">What I work on</h2>
-    </div>
-    <dl class="interests">
-      {
-        site.interests.map((interest) => (
-          <div class="row">
-            <dt class="side sidehead">{interest.title}</dt>
-            <dd class="main">{interest.text}</dd>
-          </div>
-        ))
-      }
-    </dl>
-    <div class="row">
-      <p class="main more"><a href="/research/">Research and all papers</a></p>
-    </div>
-  </section>
+  {
+    site.interests.length > 0 && (
+      <section class="page block">
+        <div class="row">
+          <h2 class="main section-title">What I work on</h2>
+        </div>
+        <dl class="interests">
+          {
+            site.interests.map((interest) => (
+              <div class="row">
+                <dt class="side sidehead">{interest.title}</dt>
+                <dd class="main">{interest.text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <div class="row">
+          <p class="main more"><a href="/research/">Research and all papers</a></p>
+        </div>
+      </section>
+    )
+  }
 
-  <section class="page block">
-    <div class="row">
-      <h2 class="main section-title">Recent writing</h2>
-    </div>
-    <PostList posts={posts} />
-    <div class="row">
-      <p class="main more"><a href="/blog/">All posts</a></p>
-    </div>
-  </section>
+  {
+    posts.length > 0 && (
+      <section class="page block">
+        <div class="row">
+          <h2 class="main section-title">Recent writing</h2>
+        </div>
+        <PostList posts={posts} />
+        <div class="row">
+          <p class="main more"><a href="/blog/">All posts</a></p>
+        </div>
+      </section>
+    )
+  }
 
   {
     papers.length > 0 && (
@@ -139,34 +130,11 @@ const equation = katex.renderToString(`${site.equation.tex} \\tag{1}`, {
     text-wrap: balance;
   }
 
-  /* ----- the blackboard ----- */
-
-  .blackboard {
-    margin: 3.5rem 0 0;
-  }
-
-  .board {
-    padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1.25rem, 4vw, 3.5rem);
-    font-size: clamp(1rem, 3.3vw, 2.4rem);
-  }
-
-  .board :global(.katex-display) {
-    margin: 0;
-  }
-
-  figcaption {
-    margin-top: 0.75rem;
-    color: var(--muted);
-    font-size: var(--step-0);
-    line-height: 1.6;
-  }
-
-  figcaption .side {
-    font-style: italic;
-    line-height: 1.6;
-  }
-
   /* ----- about ----- */
+
+  .about {
+    margin-top: 3.5rem;
+  }
 
   .about .side {
     margin: 0;
@@ -222,7 +190,7 @@ const equation = katex.renderToString(`${site.equation.tex} \\tag{1}`, {
       padding-top: 2rem;
     }
 
-    .blackboard {
+    .about {
       margin-top: 2.25rem;
     }
 
@@ -233,15 +201,6 @@ const equation = katex.renderToString(`${site.equation.tex} \\tag{1}`, {
     .interests dt {
       margin-bottom: 0.15rem;
       font-size: var(--step-2);
-    }
-
-    figcaption .side {
-      display: none;
-    }
-
-    /* No room for the equation number on a phone; it would sit on top of the equation. */
-    .board :global(.tag) {
-      display: none;
     }
   }
 </style>

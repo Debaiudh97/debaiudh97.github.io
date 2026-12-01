@@ -6,6 +6,7 @@ import { publications } from '../lib/publications';
 
 const listings = profileLinks.filter((l) => ['arXiv', 'INSPIRE', 'Google Scholar'].includes(l.label));
 const count = publications.length;
+const hasIntro = site.research.length > 0 || site.interests.length > 0;
 ---
 
 <BaseLayout title="Research" description={`Research and publications of ${site.name}.`}>
@@ -15,26 +16,34 @@ const count = publications.length;
     </div>
   </header>
 
-  <section class="page row">
-    <div class="main statement">
-      {site.research.map((paragraph) => <p>{paragraph}</p>)}
-    </div>
-  </section>
+  {
+    site.research.length > 0 && (
+      <section class="page row">
+        <div class="main statement">
+          {site.research.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+      </section>
+    )
+  }
 
-  <section class="page block-tight">
-    <dl class="interests">
-      {
-        site.interests.map((interest) => (
-          <div class="row">
-            <dt class="side sidehead">{interest.title}</dt>
-            <dd class="main">{interest.text}</dd>
-          </div>
-        ))
-      }
-    </dl>
-  </section>
+  {
+    site.interests.length > 0 && (
+      <section class="page block-tight">
+        <dl class="interests">
+          {site.interests.map((interest) => (
+            <div class="row">
+              <dt class="side sidehead">{interest.title}</dt>
+              <dd class="main">{interest.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    )
+  }
 
-  <section class="page block" id="publications">
+  <section class:list={['page', { block: hasIntro }]} id="publications">
     <div class="row heading">
       <div class="main">
         <h2>Papers</h2>

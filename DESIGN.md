@@ -13,9 +13,10 @@ language comes from the three surfaces the subject lives on:
 
 - the **typeset paper**: white page, black ink, one serif family, dark-blue links;
 - **lecture notes**: a text column with a margin beside it for dates, years and side-heads;
-- the **blackboard**: one slate panel with a single chalked equation.
+- the **blackboard**: slate and chalk, used for code blocks and for the whole page in the
+  dark theme.
 
-The blackboard is the only loud element. Everything else is quiet and typographic.
+The page stays quiet and typographic; there are no equations or illustrations on the home page.
 
 ## Colour
 
@@ -27,7 +28,7 @@ The blackboard is the only loud element. Everything else is quiet and typographi
 | `--muted`        | `#5d6573` | Marginalia, captions                                   |
 | `--rule`         | `#d6d9de` | The few rules there are                                |
 | `--link`         | `#1f3fa6` | Links. The dark blue of hyperlinks in a typeset paper  |
-| `--slate`        | `#22302c` | The blackboard, and code blocks                        |
+| `--slate`        | `#22302c` | Code blocks                                            |
 | `--chalk`        | `#eef0e8` | Writing on the board                                   |
 | `--chalk-yellow` | `#f2d16b` | Text selection; coloured chalk, used very sparingly    |
 

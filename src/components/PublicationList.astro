@@ -7,6 +7,10 @@ interface Props {
 
 const { papers } = Astro.props;
 
+// INSPIRE indexes high-energy, gravity, astro and nuclear physics. Papers in other
+// arXiv categories (quant-ph, for example) may not be there, so they get no INSPIRE link.
+const onInspire = (p: Publication) => !p.primaryClass || /^(hep-|gr-qc|astro-ph|nucl-)/.test(p.primaryClass);
+
 // The year is printed in the margin once, beside the first paper of that year.
 const showYear = papers.map((p, i) => i === 0 || p.year !== papers[i - 1].year);
 ---
@@ -42,7 +46,7 @@ const showYear = papers.map((p, i) => i === 0 || p.year !== papers[i - 1].year);
               </a>
             )}
             {p.doi && <a href={`https://doi.org/${p.doi}`}>Journal</a>}
-            {p.arxiv && (
+            {p.arxiv && onInspire(p) && (
               <a href={`https://inspirehep.net/literature?q=${encodeURIComponent(`arxiv:${p.arxiv}`)}`}>INSPIRE</a>
             )}
             {!p.arxiv && !p.doi && p.url && <a href={p.url}>Link</a>}

@@ -19,7 +19,7 @@ Then open http://localhost:4321. The page reloads as you edit.
 
 | To change…                         | Edit…                                         |
 | ---------------------------------- | --------------------------------------------- |
-| Name, bio, links, interests, home-page equation | `src/data/site.ts`               |
+| Name, bio, links, interests        | `src/data/site.ts`                            |
 | CV entries                         | `src/data/cv.ts`                              |
 | Publications                       | `src/data/publications.bib`                   |
 | Blog posts                         | `src/content/blog/` (one file per post)       |
@@ -28,7 +28,8 @@ Then open http://localhost:4321. The page reloads as you edit.
 | Colours, fonts, spacing            | `src/styles/global.css` (tokens at the top)   |
 | Site address                       | `astro.config.mjs`                            |
 
-Anything marked `TODO` is a placeholder.
+The "What I work on" and research-statement blocks appear only when `interests` and
+`research` in `src/data/site.ts` have entries.
 
 ## Write a blog post
 
@@ -62,8 +63,21 @@ to an entry to feature it on the home page.
 
 ## Add lecture notes or a talk
 
-Copy one of the sample files in `src/content/notes/`, set `kind` to `notes` or `talk`,
-put the PDF in `public/files/`, and set `pdf: '/files/your-file.pdf'`.
+Create a file in `src/content/notes/`, for example `my-notes.md`, and put the PDF in
+`public/files/`:
+
+```markdown
+---
+title: 'Title of the notes or talk'
+kind: notes        # or: talk
+date: 2026-08-01
+venue: 'Course, school or seminar'
+description: 'One or two sentences.'
+pdf: '/files/my-notes.pdf'
+---
+```
+
+`slides` and `video` are optional link fields for talks.
 
 ## Publish on GitHub Pages
 
@@ -90,8 +104,7 @@ pnpm preview
 ## Design
 
 `DESIGN.md` describes the design: the palette, the typeface, the margin-and-text layout and
-the rules that keep new pages consistent. The equation on the home page blackboard is set in
-`src/data/site.ts`.
+the rules that keep new pages consistent.
 
 The `_reference/` folder holds a collection of other design files; it is not part of the
 site and is ignored by git.
