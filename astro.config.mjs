@@ -7,7 +7,7 @@ import rehypeKatex from 'rehype-katex';
 
 // The site's public address. When a custom domain is added, put it here
 // (e.g. 'https://example.me') and in public/CNAME.
-const SITE = 'https://debaiudh.dev';
+const SITE = 'https://debaiudh.codes';
 
 export default defineConfig({
   site: SITE,

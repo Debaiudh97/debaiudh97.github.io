@@ -86,7 +86,7 @@ One-time setup:
 
 The site lives in the repository `Debaiudh97/debaiudh97.github.io`, with
 **Settings → Pages → Build and deployment → Source: GitHub Actions**, and is served at
-the custom domain **https://debaiudh.dev** (registered at name.com through the GitHub
+the custom domain **https://debaiudh.codes** (registered at name.com through the GitHub
 Student Developer Pack; `debaiudh97.github.io` redirects there).
 
 Every push to `main` rebuilds and publishes the site (`.github/workflows/deploy.yml`).
