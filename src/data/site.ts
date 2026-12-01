@@ -25,7 +25,7 @@ export const site = {
   // Short paragraphs for the home page. Plain text.
   bio: [
     'I am a PhD student in the Department of Physical Sciences at Bose Institute, Kolkata, working under the supervision of Dr. Pramod Shukla.',
-    'Previously, I completed my Integrated MSc in Physical Sciences at the National Institute of Science Education and Research (NISER), Bhubaneswar, followed by pre-doctoral coursework at the Indian Institute of Technology (IIT) Bhubaneswar. My broad academic interests lie in string theory, quantum gravity, and quantum field theory.',
+    'Previously, I completed my Integrated MSc in Physical Sciences at the National Institute of Science Education and Research (NISER), Bhubaneswar. My broad academic interests lie in string theory, quantum gravity, and quantum field theory.',
   ],
 
   // Put a portrait at public/images/portrait.jpg and set this to '/images/portrait.jpg'.
