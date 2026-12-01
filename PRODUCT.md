@@ -27,7 +27,7 @@ reach the CV; find his papers; and contact him.
 
 ## Operating Context
 
-- Static site built with Astro, hosted on GitHub Pages at the custom domain `https://debaiudh.codes`.
+- Static site built with Astro, hosted on GitHub Pages at `https://debaiudh97.github.io`.
 - Content is edited by hand: profile in `src/data/site.ts`, CV in `src/data/cv.ts`,
   publications as BibTeX in `src/data/publications.bib`, posts and notes as Markdown.
 - Posts contain LaTeX mathematics, typeset at build time with KaTeX.
