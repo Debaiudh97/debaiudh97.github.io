@@ -85,15 +85,18 @@ pdf: '/files/my-notes.pdf'
 One-time setup:
 
 The site lives in the repository `Debaiudh97/debaiudh97.github.io`, with
-**Settings → Pages → Build and deployment → Source: GitHub Actions**.
+**Settings → Pages → Build and deployment → Source: GitHub Actions**, and is served at
+the custom domain **https://debaiudh.dev** (registered at name.com through the GitHub
+Student Developer Pack; `debaiudh97.github.io` redirects there).
 
-Every push to `main` rebuilds and publishes the site
-(`.github/workflows/deploy.yml`). The site appears at `https://debaiudh97.github.io`.
+Every push to `main` rebuilds and publishes the site (`.github/workflows/deploy.yml`).
 
-To use a custom domain later: create `public/CNAME` containing just the domain
-(e.g. `example.me`), set `SITE` in `astro.config.mjs` to `https://example.me`, push,
-then enter the domain under **Settings → Pages → Custom domain** and add the DNS
-records GitHub lists there at your domain registrar.
+The domain is set in three places, which must agree: `public/CNAME`, `SITE` in
+`astro.config.mjs`, and **Settings → Pages → Custom domain**. The DNS records at
+name.com point the domain at GitHub Pages.
+
+The free domain lasts one year; renew it at name.com before it expires, or the site
+will only be reachable at `debaiudh97.github.io` (after clearing the custom domain).
 
 ## Check the built site before pushing
 
