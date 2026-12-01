@@ -5,9 +5,9 @@ import sitemap from '@astrojs/sitemap';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
-// TODO: replace USERNAME with your GitHub username.
-// The repository must be named USERNAME.github.io for this address to work.
-const SITE = 'https://USERNAME.github.io';
+// The site's public address. When a custom domain is added, put it here
+// (e.g. 'https://example.me') and in public/CNAME.
+const SITE = 'https://debaiudh97.github.io';
 
 export default defineConfig({
   site: SITE,

@@ -84,13 +84,16 @@ pdf: '/files/my-notes.pdf'
 
 One-time setup:
 
-1. Create a public repository on GitHub named `USERNAME.github.io` (your username).
-2. In `astro.config.mjs`, replace `USERNAME` in the `SITE` line.
-3. Push this folder to that repository's `main` branch.
-4. On GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+The site lives in the repository `Debaiudh97/debaiudh97.github.io`, with
+**Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
-After that, every push to `main` rebuilds and publishes the site
-(`.github/workflows/deploy.yml`). The site appears at `https://USERNAME.github.io`.
+Every push to `main` rebuilds and publishes the site
+(`.github/workflows/deploy.yml`). The site appears at `https://debaiudh97.github.io`.
+
+To use a custom domain later: create `public/CNAME` containing just the domain
+(e.g. `example.me`), set `SITE` in `astro.config.mjs` to `https://example.me`, push,
+then enter the domain under **Settings → Pages → Custom domain** and add the DNS
+records GitHub lists there at your domain registrar.
 
 ## Check the built site before pushing
 
